@@ -20,7 +20,11 @@ def _cfg(a):
 
 def _plataforma(cfg):
     p = config.plataformas()
-    return p.get(cfg["proyecto"]["plataforma"], p["tiktok"])
+    plat = dict(p.get(cfg["proyecto"]["plataforma"], p["tiktok"]))
+    dur = (cfg.get("estilo") or {}).get("duracion")
+    if dur and len(dur) == 2:  # un estilo de referencia aplicado manda sobre la sugerencia de la red
+        plat["duracion_sugerida"] = dur
+    return plat
 
 
 def _carpeta(origen, a, cfg):
@@ -173,6 +177,30 @@ def cmd_calibrar(a):
     print(calibrar.informe(_cfg(a), a.red)[0])
 
 
+def cmd_estilo(a):
+    from . import estilo
+    carpeta, firma, sug = estilo.analizar(a.referencia, a.cuantos, not a.sin_oir, _cfg(a))
+    print(f"\nListo: {carpeta / 'ESTILO.md'}")
+    for k in ("duracion", "duracion_rango", "cortes_por_10s", "palabras_por_s", "lufs"):
+        if firma.get(k) is not None:
+            print(f"  {k:16} {firma[k]}")
+    if a.aplicar:
+        estilo.aplicar(sug)
+        print("Apliqué a config.toml:", ", ".join(f"[{s}]" for s in sug))
+    else:
+        print("Para pasarlo a tu config.toml: agrega --aplicar")
+
+
+def cmd_musica(a):
+    from . import musica
+    if a.accion == "bajar":
+        hechas = musica.bajar(a.animo)
+        print(f"{len(hechas)} pistas en {musica.carpeta()} (créditos en CREDITOS.md).")
+        print('Para usarlas: en config.toml, [video] musica = "auto"')
+    else:
+        musica.listar()
+
+
 def cmd_panel(a):
     from .panel import servidor
     servidor.abrir(_cfg(a), not a.sin_navegador, a.config)
@@ -220,6 +248,15 @@ def main(argv=None):
     s.add_parser("metricas", help="lee las vistas de lo publicado").set_defaults(f=cmd_metricas)
     sp = s.add_parser("calibrar", help="¿tus pesos aciertan? notas contra vistas reales")
     sp.add_argument("--red", choices=["youtube", "tiktok", "facebook", "instagram"]); sp.set_defaults(f=cmd_calibrar)
+    sp = s.add_parser("estilo", help="mide el estilo de un video, perfil o canal que te gusta")
+    sp.add_argument("referencia", help="enlace de un video/reel/TikTok, de un perfil o canal, o un archivo")
+    sp.add_argument("--cuantos", type=int, default=8, help="cuántos videos del perfil (8)")
+    sp.add_argument("--sin-oir", action="store_true", help="no medir la voz (más rápido)")
+    sp.add_argument("--aplicar", action="store_true", help="y pasa las sugerencias a config.toml")
+    sp.set_defaults(f=cmd_estilo)
+    sp = s.add_parser("musica", help="la música con licencia: listar o bajar")
+    sp.add_argument("accion", nargs="?", choices=["listar", "bajar"], default="listar")
+    sp.add_argument("animo", nargs="?", help="solo las de este ánimo"); sp.set_defaults(f=cmd_musica)
     sp = s.add_parser("panel", help="abre el panel local"); sp.add_argument("--sin-navegador", action="store_true")
     sp.set_defaults(f=cmd_panel)
 

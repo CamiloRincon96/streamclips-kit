@@ -13,3 +13,7 @@ __pycache__/
 build/
 dist/
 .DS_Store
+
+# lo que baja cada persona (referencias medidas y música)
+estilos/
+musica/

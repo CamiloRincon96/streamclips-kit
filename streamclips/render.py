@@ -185,10 +185,11 @@ def montar(carpeta, momento, palabras, cfg, salida_dir=None):
     capas(salida, mias, momento.get("caja"), momento.get("gancho"), dur, v, y_subs)
     cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{a}", "-t", f"{dur}", "-i", str(fuente.resolve()),
            "-f", "concat", "-safe", "0", "-i", "capas.txt"]
-    musica = v.get("musica")
+    from . import musica as mus
+    musica, pista = mus.elegir(v.get("musica"), momento.get("animo"), momento.get("id"))
     audio = "[0:a]loudnorm=I=-14:TP=-1.5:LRA=11[aout]"
-    if musica and Path(musica).exists():
-        cmd += ["-stream_loop", "-1", "-i", str(Path(musica).resolve())]
+    if musica:
+        cmd += ["-stream_loop", "-1", "-ss", f"{(pista or {}).get('inicio', 0)}", "-i", str(Path(musica).resolve())]
         audio = (f"[0:a]loudnorm=I=-14:TP=-1.5:LRA=11[voz];[2:a]volume={v['volumen_musica']},atrim=0:{dur}[mus];"
                  "[voz][mus]amix=inputs=2:duration=first:normalize=0[aout]")
     grafo += (f";[1:v]format=rgba,fps={v['fps']}[txt];[base]fps={v['fps']}[b2];"
@@ -202,5 +203,7 @@ def montar(carpeta, momento, palabras, cfg, salida_dir=None):
             "-q:v", "3", "portada.jpg"], cwd=str(salida))
     datos = {k: momento.get(k) for k in ("id", "titulo", "caja", "gancho", "comentario", "notas", "fuerza", "por_que")}
     datos.update({"desde": a, "hasta": b, "duracion": dur, "diseno": diseno, "directo": carpeta.name})
+    if pista:
+        datos["musica"] = {"titulo": pista["titulo"], "artista": pista["artista"], "credito": mus.credito(pista)}
     (salida / "clip.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1), encoding="utf-8")
     return salida

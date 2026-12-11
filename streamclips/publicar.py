@@ -7,7 +7,9 @@ from . import catalogo
 
 def descripcion(d, cfg):
     tags = " ".join("#" + t.lstrip("#") for t in cfg["subir"].get("hashtags") or [])
-    return "\n\n".join(x for x in [(d.get("titulo") or "").replace("*", ""), d.get("credito") or cfg["subir"].get("credito") or "", tags] if x)
+    musica = (d.get("musica") or {}).get("credito")  # CC BY: el crédito es obligatorio
+    return "\n\n".join(x for x in [(d.get("titulo") or "").replace("*", ""), d.get("credito") or cfg["subir"].get("credito") or "",
+                                    musica, tags] if x)
 
 
 def publicar(carpeta, red, cfg):

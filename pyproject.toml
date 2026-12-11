@@ -31,4 +31,4 @@ streamclips = "streamclips.cli:main"
 include = ["streamclips*"]
 
 [tool.setuptools.package-data]
-streamclips = ["panel/*.html", "datos/*.toml", "datos/fuentes/*"]
+streamclips = ["panel/*.html", "datos/*.toml", "datos/*.json", "datos/fuentes/*"]

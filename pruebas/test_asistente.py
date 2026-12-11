@@ -211,6 +211,58 @@ class Trabajos(EnCarpeta):
         self.assertFalse(_vivo(nieto), "el proceso hijo siguió vivo")
 
 
+class Estilo(unittest.TestCase):
+    FILAS = [{"duracion": 20.0, "vertical": True, "cortes_por_10s": 4.0, "primer_corte": 0.8, "plano_medio_s": 2.5,
+              "palabras_por_s": 3.5, "empieza_a_hablar": 0.2, "lufs": -14.0, "titulo": "no puede ser lo que hizo",
+              "hashtags": ["Clips", "gaming"], "vistas": 900, "url": "a"},
+             {"duracion": 30.0, "vertical": True, "cortes_por_10s": 6.0, "primer_corte": 1.2, "plano_medio_s": 1.7,
+              "palabras_por_s": 3.0, "empieza_a_hablar": 0.4, "lufs": -15.0, "titulo": "el peor intento de la historia",
+              "hashtags": ["clips"], "vistas": 5000, "url": "b"}]
+
+    def test_la_firma_son_medianas_y_saca_el_que_mas_pego(self):
+        from streamclips import estilo
+        r = estilo.resumen(self.FILAS)
+        self.assertEqual(r["duracion"], 25.0)
+        self.assertEqual(r["duracion_rango"], [20, 30])
+        self.assertTrue(r["titulos_en_minuscula"])
+        self.assertEqual(r["hashtags_frecuentes"][0], "clips")
+        self.assertEqual(r["el_que_mas_pego"]["url"], "b")
+
+    def test_las_sugerencias_son_cosas_que_el_kit_sabe_hacer(self):
+        from streamclips import estilo
+        s = estilo.sugerencias(estilo.resumen(self.FILAS))
+        a, b = s["estilo"]["duracion"]
+        self.assertLessEqual(a, 20)
+        self.assertGreaterEqual(b, 30)
+        self.assertEqual(s["video"]["palabras_por_linea"], 2)  # hablan rápido → líneas cortas
+        self.assertIn("minúscula", s["estilo"]["notas"])
+        self.assertTrue(set(s) <= {"estilo", "video", "subir"})
+
+
+class Musica(EnCarpeta):
+    def test_el_catalogo_solo_trae_lo_que_se_puede_compartir(self):
+        from streamclips import musica
+        c = musica.catalogo()
+        self.assertTrue(c["cc_by"])
+        for p in c["cc_by"]:
+            self.assertEqual(p["licencia"], "CC BY 4.0")
+            self.assertTrue(p["url"].startswith("https://incompetech.com/"))
+        for p in c["youtube"]:
+            self.assertNotIn("url", p)  # de la Biblioteca de YouTube solo el nombre: no se redistribuye
+
+    def test_elegir_por_animo_y_el_credito_va_en_la_descripcion(self):
+        from streamclips import musica, publicar
+        self.assertEqual(musica.elegir("", "tension"), (None, None))
+        self.assertEqual(musica.elegir("auto", "tension"), (None, None))  # nada bajado: sin música, sin error
+        p = next(x for x in musica.catalogo()["cc_by"] if "tension" in x["animos"])
+        musica.carpeta().mkdir()
+        musica.archivo_de(p).write_bytes(b"x")
+        ruta, pista = musica.elegir("animo:tension")
+        self.assertEqual(pista["titulo"], p["titulo"])
+        d = {"titulo": "algo pasa", "musica": {"credito": musica.credito(p)}}
+        self.assertIn("CC BY 4.0", publicar.descripcion(d, config.cargar()))
+
+
 class Servidor(EnCarpeta):
     def test_el_panel_responde_y_rechaza_otro_origen(self):
         from http.server import ThreadingHTTPServer

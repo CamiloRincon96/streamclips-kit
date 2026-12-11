@@ -1,0 +1,335 @@
+{
+ "cc_by": [
+  {
+   "titulo": "Heartbreaking",
+   "artista": "Kevin MacLeod",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Heartbreaking.mp3",
+   "animos": [
+    "triste"
+   ],
+   "inicio": 20.0,
+   "bpm": "72",
+   "feel": "Calming, Somber",
+   "isrc": "USUAN1100208",
+   "licencia": "CC BY 4.0"
+  },
+  {
+   "titulo": "Investigations",
+   "artista": "Kevin MacLeod",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Investigations.mp3",
+   "animos": [
+    "travesura",
+    "caos"
+   ],
+   "inicio": 0.0,
+   "bpm": "94",
+   "feel": "Humorous, Mysterious",
+   "isrc": "USUAN1100646",
+   "licencia": "CC BY 4.0"
+  },
+  {
+   "titulo": "Marty Gots a Plan",
+   "artista": "Kevin MacLeod",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Marty%20Gots%20a%20Plan.mp3",
+   "animos": [
+    "travesura",
+    "curioso",
+    "caos"
+   ],
+   "inicio": 0.0,
+   "bpm": "140",
+   "feel": "Humorous, Bouncy, Mysterious",
+   "isrc": "USUAN1500015",
+   "licencia": "CC BY 4.0"
+  },
+  {
+   "titulo": "Hitman",
+   "artista": "Kevin MacLeod",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hitman.mp3",
+   "animos": [
+    "epico"
+   ],
+   "inicio": 0.0,
+   "bpm": "76",
+   "feel": "Action, Dark, Driving, Epic, Intense",
+   "isrc": "USUAN1300013",
+   "licencia": "CC BY 4.0"
+  },
+  {
+   "titulo": "Darkest Child",
+   "artista": "Kevin MacLeod",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Darkest%20Child.mp3",
+   "animos": [
+    "miedo"
+   ],
+   "inicio": 0.0,
+   "bpm": "128",
+   "feel": "Dark, Eerie, Unnerving",
+   "isrc": "USUAN1100783",
+   "licencia": "CC BY 4.0"
+  },
+  {
+   "titulo": "Giant Wyrm",
+   "artista": "Kevin MacLeod",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Giant%20Wyrm.mp3",
+   "animos": [
+    "miedo"
+   ],
+   "inicio": 4.0,
+   "bpm": "80",
+   "feel": "Eerie, Unnerving, Dark",
+   "isrc": "USUAN1600035",
+   "licencia": "CC BY 4.0"
+  },
+  {
+   "titulo": "Wallpaper",
+   "artista": "Kevin MacLeod",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wallpaper.mp3",
+   "animos": [
+    "tierno"
+   ],
+   "inicio": 0.0,
+   "bpm": "92",
+   "feel": "Bouncy, Bright, Calming, Uplifting",
+   "isrc": "USUAN1100843",
+   "licencia": "CC BY 4.0"
+  },
+  {
+   "titulo": "Volatile Reaction",
+   "artista": "Kevin MacLeod",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Volatile%20Reaction.mp3",
+   "animos": [
+    "epico",
+    "persecucion"
+   ],
+   "inicio": 0.0,
+   "bpm": "155",
+   "feel": "Action, Aggressive, Dark, Intense",
+   "isrc": "USUAN1400039",
+   "licencia": "CC BY 4.0"
+  },
+  {
+   "titulo": "Dark Star",
+   "artista": "Kevin MacLeod",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dark%20Star.mp3",
+   "animos": [
+    "triunfo"
+   ],
+   "inicio": 1.5,
+   "bpm": "170",
+   "feel": "Epic, Uplifting",
+   "isrc": "USUAN1100534",
+   "licencia": "CC BY 4.0"
+  },
+  {
+   "titulo": "Fanfare for Space",
+   "artista": "Kevin MacLeod",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fanfare%20for%20Space.mp3",
+   "animos": [
+    "triunfo"
+   ],
+   "inicio": 0.0,
+   "bpm": null,
+   "feel": "Epic, Uplifting",
+   "isrc": "USUAN1300026",
+   "licencia": "CC BY 4.0"
+  },
+  {
+   "titulo": "Local Forecast - Elevator",
+   "artista": "Kevin MacLeod",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Local%20Forecast%20-%20Elevator.mp3",
+   "animos": [
+    "ritmo"
+   ],
+   "inicio": 0.0,
+   "bpm": "82",
+   "feel": "Bouncy, Bright, Grooving",
+   "isrc": "USUAN1300012",
+   "licencia": "CC BY 4.0"
+  },
+  {
+   "titulo": "Raving Energy",
+   "artista": "Kevin MacLeod",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Raving%20Energy.mp3",
+   "animos": [
+    "noticia",
+    "ritmo"
+   ],
+   "inicio": 0.0,
+   "bpm": "122",
+   "feel": "Bright, Grooving, Driving",
+   "isrc": "USUAN1900013",
+   "licencia": "CC BY 4.0"
+  },
+  {
+   "titulo": "I Can Feel it Coming",
+   "artista": "Kevin MacLeod",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/I%20Can%20Feel%20it%20Coming.mp3",
+   "animos": [
+    "misterio"
+   ],
+   "inicio": 0.5,
+   "bpm": "94",
+   "feel": "Driving, Suspenseful, Mysterious",
+   "isrc": "USUAN1700085",
+   "licencia": "CC BY 4.0"
+  },
+  {
+   "titulo": "Thinking Music",
+   "artista": "Kevin MacLeod",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Thinking%20Music.mp3",
+   "animos": [
+    "tension",
+    "caos",
+    "travesura"
+   ],
+   "inicio": 0.0,
+   "bpm": "125",
+   "feel": "Dark, Humorous, Suspenseful",
+   "isrc": "USUAN1600060",
+   "licencia": "CC BY 4.0"
+  }
+ ],
+ "youtube": [
+  {
+   "titulo": "Bad Beat",
+   "artista": "Dyalla",
+   "animos": [
+    "tension",
+    "relajado"
+   ],
+   "inicio": 58.0
+  },
+  {
+   "titulo": "Cartier",
+   "artista": "Anno Domini Beats",
+   "animos": [
+    "epico",
+    "persecucion"
+   ],
+   "inicio": 12.0
+  },
+  {
+   "titulo": "Cooked",
+   "artista": "Dyalla",
+   "animos": [
+    "relajado",
+    "travesura"
+   ],
+   "inicio": 90.0
+  },
+  {
+   "titulo": "Moonlit",
+   "artista": "Dyalla",
+   "animos": [
+    "relajado",
+    "tierno"
+   ],
+   "inicio": 76.0
+  },
+  {
+   "titulo": "Bump",
+   "artista": "Dyalla",
+   "animos": [
+    "relajado",
+    "travesura",
+    "ritmo"
+   ],
+   "inicio": 20.0
+  },
+  {
+   "titulo": "Sinister",
+   "artista": "Anno Domini Beats",
+   "animos": [
+    "tension",
+    "misterio",
+    "miedo"
+   ],
+   "inicio": 30.0
+  },
+  {
+   "titulo": "GTA Type Beat",
+   "artista": "Dyalla",
+   "animos": [
+    "relajado",
+    "caos",
+    "ritmo"
+   ],
+   "inicio": 38.0
+  },
+  {
+   "titulo": "Survival Mode",
+   "artista": "Blue Deer Studio",
+   "animos": [
+    "triunfo",
+    "caos",
+    "epico"
+   ],
+   "inicio": 4.0
+  },
+  {
+   "titulo": "Euphoria",
+   "artista": "Dyalla",
+   "animos": [
+    "triunfo",
+    "tierno"
+   ],
+   "inicio": 38.0
+  },
+  {
+   "titulo": "Y2K Heist",
+   "artista": "Rod Kim",
+   "animos": [
+    "persecucion",
+    "caos",
+    "epico"
+   ],
+   "inicio": 16.0
+  },
+  {
+   "titulo": "Dance By Yourself",
+   "artista": "Dyalla",
+   "animos": [
+    "triunfo",
+    "relajado"
+   ],
+   "inicio": 32.0
+  },
+  {
+   "titulo": "Majestic-12",
+   "artista": "Alex Jones / Xander Jones",
+   "animos": [
+    "epico",
+    "triunfo"
+   ],
+   "inicio": 46.0
+  },
+  {
+   "titulo": "Death Duel",
+   "artista": "Alex Jones / Xander Jones",
+   "animos": [
+    "epico",
+    "tension"
+   ],
+   "inicio": 47.0
+  },
+  {
+   "titulo": "Glitcher",
+   "artista": "Dyalla",
+   "animos": [
+    "caos",
+    "travesura"
+   ],
+   "inicio": 14.0
+  },
+  {
+   "titulo": "Drone Shot",
+   "artista": "Dyalla",
+   "animos": [
+    "triunfo",
+    "tierno"
+   ],
+   "inicio": 47.0
+  }
+ ]
+}

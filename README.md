@@ -36,6 +36,27 @@ La guía completa, con el mapa de dónde queda cada cosa: **[curso/GUIA-PASO-A-P
 
 **Con la terminal:** `bash scripts/instalar.sh` (Mac) o `powershell -ExecutionPolicy Bypass -File scripts\instalar.ps1` (Windows), luego `streamclips doctor`, `streamclips auto <enlace>` y `streamclips panel`. El curso: **[curso/00-empieza-aqui.md](curso/00-empieza-aqui.md)**.
 
+## Skills para Claude Code
+
+Si abres la carpeta con [Claude Code](https://claude.com/claude-code), trae 7 skills en `.claude/skills/` que guían cada paso como lo haría un editor:
+
+| Skill | Para qué |
+|---|---|
+| `streamclips` | la puerta: qué paso toca, qué comando o pestaña, dónde queda cada cosa |
+| `elegir-momentos` | calificar con los pesos, a ciegas y sin inflar; revisar si aciertan |
+| `textos-para-redes` | título, caja, gancho, primer comentario, caption y hashtags por red, que suenen a persona |
+| `estilo-de-referencia` | «me gusta cómo edita este»: mide un perfil, canal o reel y lo pasa a tu configuración |
+| `revisar-clip` | la revisión de editor antes de publicar (caras, zona segura, subtítulos, final) |
+| `sonido-y-musica` | qué música, de dónde con licencia, el crédito y la mezcla |
+| `conectar-redes` | TikTok, YouTube y Meta de la mano, y qué hacer con cada error |
+
+## Copiar un estilo y la música
+
+- `streamclips estilo <perfil, canal o video>`: mide la duración, el ritmo de cortes, qué tan rápido hablan, cómo titulan y qué les pegó; `--aplicar` lo pasa a tu `config.toml`. También en el panel.
+- `streamclips musica bajar`: pistas con licencia CC BY que se bajan del sitio de su autor; el crédito va solo en la descripción.
+
+Detalle: [curso/12-estilo-y-musica.md](curso/12-estilo-y-musica.md).
+
 ## Los pesos
 
 Cada momento recibe notas de 0 a 10 y se juntan en una **fuerza** de 0 a 100:

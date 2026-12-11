@@ -52,7 +52,8 @@ color_titulo = "#FFFFFF"
 fondo_titulo = "#000000"
 color_activa = "#FFE14D"     # la palabra que se está diciendo
 palabras_por_linea = 3
-musica = ""                  # ruta a una canción con licencia libre (opcional)
+musica = ""                  # "" sin música · "auto" por el ánimo del momento · "animo:tension" · o la ruta de un mp3
+                             # (`streamclips musica bajar` baja las pistas con licencia CC BY; el crédito va solo)
 volumen_musica = 0.12
 
 [subir]

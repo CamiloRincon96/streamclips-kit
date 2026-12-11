@@ -104,6 +104,14 @@ class Panel(BaseHTTPRequestHandler):
                 res = asistente.accion(cuerpo.get("fase"), cuerpo.get("que"), cuerpo.get("datos"))
                 Panel.cfg = config.cargar(Panel.ruta_cfg)  # lo que se guardó vale desde ya
                 return self._json(res)
+            if ruta == "/api/trabajos/estilo":
+                ref = (cuerpo.get("referencia") or "").strip()
+                if not ref:
+                    return self._json({"ok": False, "error": "Pega el enlace del perfil, canal o video que te gusta."})
+                args = ["estilo", ref, "--cuantos", str(int(cuerpo.get("cuantos") or 8))]
+                if cuerpo.get("aplicar"):
+                    args.append("--aplicar")
+                return self._json(trabajos.empezar("estilo", args))
             if ruta == "/api/trabajos/empezar":
                 origen = (cuerpo.get("origen") or "").strip()
                 if not origen:

@@ -83,6 +83,16 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:12px;paddi
     <div class="fila"><button class="p" id="h-go">Empezar</button><button id="h-stop">Parar</button></div>
     <div class="donde"><b>Dónde quedan</b><span id="h-donde"></span></div>
     <div class="log" id="h-log">Aquí vas a ver lo que va haciendo.</div>
+  </div>
+  <div class="fase" style="margin-top:16px">
+    <h2>¿Te gusta cómo edita alguien?</h2>
+    <p class="que">Pega un perfil de TikTok, un canal de YouTube, un reel o un video. streamclips mide su estilo (duración, ritmo de cortes, qué tan rápido hablan, volumen, cómo titula, sus hashtags y lo que más le pegó) y te dice qué copiar. Se copia la forma, nunca el contenido.</p>
+    <label>Enlace de referencia</label><input id="e-ref" placeholder="https://www.tiktok.com/@alguien  ·  https://www.youtube.com/@canal  ·  un reel o un Short">
+    <div class="dos"><div><label>Cuántos videos medir (si es un perfil)</label><input id="e-n" type="number" value="8" min="1" max="30"></div>
+    <div><label>&nbsp;</label><label class="opcion" style="margin:0"><input type="checkbox" id="e-apl"><span>Aplicarlo a mi configuración<small>duración, subtítulos, hashtags y el tono de los títulos</small></span></label></div></div>
+    <div class="fila"><button class="p" id="e-go">Medir el estilo</button></div>
+    <div class="donde"><b>Dónde queda</b>En la carpeta <code>estilos/</code> del proyecto: <code>ESTILO.md</code> (el informe), <code>estilo.json</code> y las hojas de cuadros para mirar lo visual.</div>
+    <div class="log" id="e-log">Aquí vas a ver lo que va midiendo.</div>
   </div></section>
   <section id="clips" hidden><div class="fila" style="margin:0 0 14px"><button id="met">Actualizar métricas</button><span class="m">Lee las vistas de lo publicado en cada red.</span></div><div class="grid" id="grid"></div></section>
   <section id="cal" hidden><pre id="caltxt">Cargando…</pre></section>
@@ -290,9 +300,11 @@ function seguirLog(nombre,sel,alTerminar){clearInterval(sigo[sel]);const paso=as
 
 /* ---------- hacer clips ---------- */
 $("#h-redes").innerHTML=Object.entries(REDES).map(([k,v])=>`<label style="display:flex;gap:6px;align-items:center;margin:0;color:var(--text)"><input type="checkbox" data-hred="${k}" style="width:auto">${v}</label>`).join("");
-async function verTrabajo(){const r=await api("/api/asistente");if(r.mapa)$("#h-donde").textContent=r.mapa.find(m=>m[0]==="Tus clips")?.[1]||"";seguirLog("clips","#h-log")}
+async function verTrabajo(){const r=await api("/api/asistente");if(r.mapa)$("#h-donde").textContent=r.mapa.find(m=>m[0]==="Tus clips")?.[1]||"";seguirLog("clips","#h-log");seguirLog("estilo","#e-log")}
 $("#h-go").onclick=async()=>{const r=await api("/api/trabajos/empezar",{origen:$("#h-origen").value,minutos:$("#h-min").value,cuantos:$("#h-cuantos").value,publicar:[...document.querySelectorAll("[data-hred]:checked")].map(i=>i.dataset.hred)});
   if(!r.ok){$("#h-log").textContent="⚠️ "+r.error;return}seguirLog("clips","#h-log")};
+$("#e-go").onclick=async()=>{const r=await api("/api/trabajos/estilo",{referencia:$("#e-ref").value,cuantos:$("#e-n").value,aplicar:$("#e-apl").checked});
+  if(!r.ok){$("#e-log").textContent="⚠️ "+r.error;return}seguirLog("estilo","#e-log")};
 $("#h-stop").onclick=async()=>{await api("/api/trabajos/parar",{nombre:"clips"});seguirLog("clips","#h-log")};
 
 /* ---------- clips ---------- */

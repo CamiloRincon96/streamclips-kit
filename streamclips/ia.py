@@ -26,11 +26,13 @@ Para CADA momento:
    - "comentario": un primer comentario que tome partido con un detalle concreto del clip (sin «qué opinan»).
    - "recorte": [desde, hasta] en segundos dentro del momento para que empiece en la tensión y termine justo después
      de la reacción más fuerte; dura {dur_min}-{dur_max} s.
+   - "animo": uno de tension, caos, travesura, curioso, misterio, miedo, epico, persecucion, triunfo, triste, tierno,
+     relajado, ritmo (para elegir la música).
    - "por_que": una frase.
 
 Responde SOLO con JSON válido: {{"momentos": [{{"id": "m01", "notas": {{"pico": 0, "juicio": 0, "comentable": 0,
 "promesa": 0, "se_entiende": 0, "arranque": 0, "prediccion": 0}}, "titulo": "", "caja": "", "gancho": "",
-"comentario": "", "recorte": [0, 0], "por_que": ""}}]}}
+"comentario": "", "recorte": [0, 0], "animo": "", "por_que": ""}}]}}
 
 MOMENTOS:
 {momentos}
@@ -42,8 +44,12 @@ def pedido(candidatos, cfg, plataforma):
     momentos = "\n\n".join(f"[{c['id']}] del segundo {c['desde']} al {c['hasta']} (pico de volumen en el {c['pico']}):\n"
                            f"{c['texto'][:2500]}" for c in candidatos)
     d0, d1 = plataforma.get("duracion_sugerida", [15, 45])
-    return RUBRICA.format(plataforma=plataforma.get("nombre", "redes"), notas=notas, idioma=cfg["proyecto"]["idioma"],
-                          momentos=momentos, dur_min=d0, dur_max=d1)
+    texto = RUBRICA.format(plataforma=plataforma.get("nombre", "redes"), notas=notas, idioma=cfg["proyecto"]["idioma"],
+                           momentos=momentos, dur_min=d0, dur_max=d1)
+    est = (cfg.get("estilo") or {}).get("notas")
+    if est:  # de `streamclips estilo --aplicar`: que los títulos y cortes se parezcan a la referencia
+        texto += f"\n\nESTILO DE REFERENCIA que la persona quiere imitar (la forma, nunca el contenido): {est}"
+    return texto
 
 
 def _json_de(texto):
@@ -94,7 +100,7 @@ def calificar(carpeta, candidatos, cfg, plataforma):
             a, b = c["desde"], c["hasta"]
         if not (c["desde"] - 30 <= a < b <= c["hasta"] + 30):
             a, b = c["desde"], c["hasta"]
-        salida.append({**c, **{k: m.get(k) for k in ("notas", "titulo", "caja", "gancho", "comentario", "por_que")},
+        salida.append({**c, **{k: m.get(k) for k in ("notas", "titulo", "caja", "gancho", "comentario", "animo", "por_que")},
                        "desde": a, "hasta": b})
     salida = P.ordenar(salida, cfg["pesos"], cfg["puertas"]["fuerza_min"])
     (Path(carpeta) / "notas.json").write_text(json.dumps(salida, ensure_ascii=False, indent=1), encoding="utf-8")
