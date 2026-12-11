@@ -34,11 +34,14 @@ def anotar_publicado(carpeta, red, resultado):
     guardar(carpeta, d)
 
 
+REDES = ("youtube", "tiktok", "facebook", "instagram")
+
+
 def leer_metricas(cfg=None):
-    """Pregunta a YouTube y a TikTok las vistas de todo lo publicado y lo guarda en cada clip.json."""
+    """Pregunta a YouTube, TikTok, Facebook e Instagram las vistas de todo lo publicado y lo guarda en cada clip.json."""
     todo = clips(cfg)
     ahora = dt.datetime.now().isoformat(timespec="seconds")
-    for red in ("youtube", "tiktok"):
+    for red in REDES:
         ids = {d["publicado"][red].get("id") or d["publicado"][red].get("post_id"): (c, d) for c, d in todo
                if (d.get("publicado") or {}).get(red)}
         ids = {k: v for k, v in ids.items() if k}
@@ -47,8 +50,11 @@ def leer_metricas(cfg=None):
         try:
             if red == "youtube":
                 from .subir import youtube as mod
-            else:
+            elif red == "tiktok":
                 from .subir import tiktok as mod
+            else:
+                from .subir import meta
+                mod = getattr(meta, red)
             met = mod.metricas(list(ids))
         except (SystemExit, Exception) as e:
             print(f"{red}: no se pudieron leer las métricas ({str(e)[:160]})")

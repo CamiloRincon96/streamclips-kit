@@ -6,8 +6,12 @@
 streamclips panel
 ```
 
-Se abre <http://127.0.0.1:8765> (solo en tu computador). Ves cada clip con su video, la fuerza, las notas, el título, lo publicado y sus vistas, y puedes:
-- **Subir a YouTube / TikTok** con un botón;
+(o doble clic en `Abrir streamclips`). Se abre <http://127.0.0.1:8765> (solo en tu computador). **La ventana de la terminal tiene que quedar abierta** mientras lo uses: es el motor.
+
+- **Configurar**: el asistente que conecta todo paso a paso, sin comandos.
+- **Hacer clips**: pegas un enlace y ves el progreso en vivo.
+- **Clips**: cada clip con su video, la fuerza, las notas, el título, lo publicado y sus vistas, y puedes:
+- **Subir a TikTok / YouTube / Facebook / Instagram** con un botón;
 - **Actualizar métricas** (lee las vistas de lo publicado);
 - ver la **Calibración**.
 

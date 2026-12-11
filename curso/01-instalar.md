@@ -2,6 +2,8 @@
 
 Necesitas **Python 3.11 o más nuevo** y **ffmpeg**. El script de instalación los pone si faltan y deja todo en una carpeta `.venv` dentro del proyecto (no toca el resto de tu computador).
 
+> **Lo más fácil:** doble clic en `Instalar (Mac).command` o `Instalar (Windows).bat`. Al terminar se abre el panel con el asistente. Detalle en la [guía paso a paso](GUIA-PASO-A-PASO.md). Abajo, lo mismo con la terminal.
+
 ## Mac
 
 1. Instala Homebrew si no lo tienes: <https://brew.sh>

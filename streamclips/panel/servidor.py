@@ -1,7 +1,9 @@
 """El panel local: http://127.0.0.1:8765 (solo en tu computador; no se abre a internet).
 
-Muestra cada clip con su video, sus notas y su fuerza, lo publicado y sus vistas, y la calibración de tus pesos.
-Desde ahí puedes publicar un clip en YouTube o TikTok y actualizar las métricas.
+- «Configurar»: el asistente que guía fase por fase (herramientas, carpeta, IA, TikTok, YouTube, Meta, automático).
+- «Hacer clips»: pegas un enlace y el panel corre todo por detrás, con el registro en vivo.
+- «Clips»: cada clip con su video, notas, fuerza, lo publicado y sus vistas; se publica con un botón.
+- «Calibración»: si tus pesos aciertan contra las vistas reales.
 """
 import json
 import mimetypes
@@ -11,7 +13,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from .. import calibrar, catalogo, config, publicar
+from .. import asistente, calibrar, catalogo, config, publicar, trabajos
 
 HTML = Path(__file__).with_name("index.html")
 
@@ -28,6 +30,7 @@ def _resumen(carpeta, d, base):
 
 class Panel(BaseHTTPRequestHandler):
     cfg = None
+    ruta_cfg = None
 
     def _json(self, datos, codigo=200):
         cuerpo = json.dumps(datos, ensure_ascii=False).encode()
@@ -52,6 +55,10 @@ class Panel(BaseHTTPRequestHandler):
         if ruta == "/api/clips":
             base = self._base()
             return self._json([_resumen(c, d, base) for c, d in catalogo.clips(self.cfg)])
+        if ruta == "/api/asistente":
+            return self._json({"fases": asistente.fases(), "mapa": asistente.mapa(self.cfg)})
+        if ruta == "/api/trabajos":
+            return self._json(trabajos.estado())
         if ruta == "/api/calibracion":
             texto, res = calibrar.informe(self.cfg)
             return self._json({"texto": texto, "notas": res, "pesos": self.cfg["pesos"]})
@@ -93,6 +100,23 @@ class Panel(BaseHTTPRequestHandler):
             if ruta == "/api/metricas":
                 catalogo.leer_metricas(self.cfg)
                 return self._json({"ok": True})
+            if ruta == "/api/asistente":
+                res = asistente.accion(cuerpo.get("fase"), cuerpo.get("que"), cuerpo.get("datos"))
+                Panel.cfg = config.cargar(Panel.ruta_cfg)  # lo que se guardó vale desde ya
+                return self._json(res)
+            if ruta == "/api/trabajos/empezar":
+                origen = (cuerpo.get("origen") or "").strip()
+                if not origen:
+                    return self._json({"ok": False, "error": "Pega un enlace o la ruta de un video."})
+                args = ["auto", origen]
+                for k in ("minutos", "cuantos", "plataforma"):
+                    if cuerpo.get(k):
+                        args += [f"--{k}", str(cuerpo[k])]
+                if cuerpo.get("publicar"):
+                    args += ["--publicar", *[r for r in cuerpo["publicar"] if r in catalogo.REDES]]
+                return self._json(trabajos.empezar("clips", args))
+            if ruta == "/api/trabajos/parar":
+                return self._json(trabajos.parar(str(cuerpo.get("nombre"))))
             if ruta == "/api/publicar":
                 base = self._base()
                 c = (base / cuerpo["ruta"]).resolve()
@@ -109,15 +133,44 @@ class Panel(BaseHTTPRequestHandler):
         pass
 
 
-def abrir(cfg=None, abrir_navegador=True):
-    Panel.cfg = cfg or config.cargar()
+def aviso(url):
+    raya = "=" * 64
+    return f"""
+{raya}
+  streamclips está corriendo.
+
+  👉 El panel:  {url}
+     (si no se abrió solo, copia esa dirección en tu navegador)
+
+  ⚠️  ESTA VENTANA TIENE QUE QUEDAR ABIERTA.
+     Puedes minimizarla, pero si la cierras se apagan el panel,
+     los clips que se estén haciendo y la vigilancia automática.
+
+  Para apagar todo: Ctrl+C aquí, o cierra esta ventana.
+  Carpeta del proyecto: {config.raiz()}
+{raya}
+"""
+
+
+def abrir(cfg=None, abrir_navegador=True, ruta_cfg=None):
+    Panel.cfg = cfg or config.cargar(ruta_cfg)
+    Panel.ruta_cfg = ruta_cfg
     puerto = int(Panel.cfg["panel"]["puerto"])
-    servidor = ThreadingHTTPServer(("127.0.0.1", puerto), Panel)
+    try:
+        servidor = ThreadingHTTPServer(("127.0.0.1", puerto), Panel)
+    except OSError:
+        url = f"http://127.0.0.1:{puerto}"
+        print(f"El panel ya estaba abierto (otra ventana lo tiene). Lo abro en el navegador: {url}")
+        if abrir_navegador:
+            webbrowser.open(url)
+        return
     url = f"http://127.0.0.1:{puerto}"
-    print(f"Panel en {url} (Ctrl+C para cerrarlo)")
+    print(aviso(url), flush=True)
     if abrir_navegador:
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()
     try:
         servidor.serve_forever()
     except KeyboardInterrupt:
-        pass
+        print("\nApagando… (los trabajos que estaban corriendo se detienen)")
+    finally:
+        trabajos.parar_todo()

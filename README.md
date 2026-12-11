@@ -19,21 +19,22 @@ streamclips panel                                          # míralos, publícal
 | 3. Buscar momentos | `momentos` | gritos, risas, palabras fuertes, ritmo |
 | 4. Calificar y titular | `momentos` | Claude Code, la API de Anthropic o «manual» (cualquier chat) |
 | 5. Montar | `cortar` | ffmpeg + Pillow: 9:16, caja de título, gancho, subtítulos palabra a palabra |
-| 6. Publicar | `publicar`, `--publicar` | API oficial de YouTube y de TikTok |
+| 6. Publicar | `publicar`, `--publicar` | API oficial de YouTube, TikTok y Meta (Facebook e Instagram) |
 | 7. Medir | `metricas`, `calibrar`, `panel` | vistas reales contra tus notas |
 
 `streamclips auto` hace del 1 al 5 de una (y el 6 con `--publicar youtube tiktok`).
 
 ## Empieza aquí
 
-1. **Instala** (una vez):
-   - Mac: `bash scripts/instalar.sh`
-   - Windows (PowerShell): `powershell -ExecutionPolicy Bypass -File scripts\instalar.ps1`
-2. **Revisa** que todo esté: `streamclips doctor`
-3. **Tu primer clip**: `streamclips auto <enlace o archivo>`
-4. **Míralo**: `streamclips panel`
+**Sin comandos (recomendado):**
+1. Baja el proyecto (Code → Download ZIP) y descomprímelo.
+2. Doble clic en **`Instalar (Mac).command`** o **`Instalar (Windows).bat`**.
+3. Se abre el panel con un **asistente que te guía paso a paso**: herramientas, dónde quedan los clips, la IA, tu primer clip, y conectar TikTok, YouTube, Instagram y Facebook con botones.
+4. Los demás días: doble clic en **`Abrir streamclips`**. Se abre una ventana que **tiene que quedar abierta** y el panel en `http://127.0.0.1:8765`.
 
-El paso a paso, como un curso corto: **[curso/00-empieza-aqui.md](curso/00-empieza-aqui.md)**.
+La guía completa, con el mapa de dónde queda cada cosa: **[curso/GUIA-PASO-A-PASO.md](curso/GUIA-PASO-A-PASO.md)**.
+
+**Con la terminal:** `bash scripts/instalar.sh` (Mac) o `powershell -ExecutionPolicy Bypass -File scripts\instalar.ps1` (Windows), luego `streamclips doctor`, `streamclips auto <enlace>` y `streamclips panel`. El curso: **[curso/00-empieza-aqui.md](curso/00-empieza-aqui.md)**.
 
 ## Los pesos
 
@@ -58,7 +59,7 @@ Salieron de **calificar a ciegas 69 Shorts publicados y cruzarlos con sus vistas
 |---|---|---|
 | TikTok | 15-45 s | sí: borrador en tu app, o directo con app auditada ([curso/06-tiktok.md](curso/06-tiktok.md)) |
 | YouTube Shorts | 20-55 s | sí ([curso/07-youtube.md](curso/07-youtube.md)) |
-| Instagram / Facebook Reels | 15-40 s | guía en [curso/08-otras-redes.md](curso/08-otras-redes.md) |
+| Instagram / Facebook Reels | 15-40 s | sí: Graph API de Meta con tu app ([curso/08-otras-redes.md](curso/08-otras-redes.md)) |
 
 ## Tus claves
 

@@ -2,6 +2,8 @@
 
 Este curso te lleva de cero a tener clips publicados y medidos. Cada lección es corta y termina con algo funcionando.
 
+> ¿Prefieres no usar la terminal? Sigue la **[guía paso a paso](GUIA-PASO-A-PASO.md)**: todo con doble clic y el asistente del panel.
+
 | Lección | Qué logras |
 |---|---|
 | [01 · Instalar](01-instalar.md) | todo listo en Mac o Windows |
@@ -11,7 +13,7 @@ Este curso te lleva de cero a tener clips publicados y medidos. Cada lección es
 | [05 · El video](05-el-video.md) | encuadre, diseño, colores, música |
 | [06 · TikTok](06-tiktok.md) | tu app de TikTok y la subida sola |
 | [07 · YouTube](07-youtube.md) | tu proyecto de Google y la subida sola |
-| [08 · Instagram y Facebook](08-otras-redes.md) | qué se puede y cómo |
+| [08 · Instagram y Facebook](08-otras-redes.md) | tu app de Meta y la subida sola |
 | [09 · El panel y la calibración](09-panel-y-calibrar.md) | ver, publicar y medir |
 | [10 · En automático](10-automatizar.md) | que vigile los directos y saque clips solo |
 | [11 · Reglas](11-reglas.md) | permisos, crédito y lo que no se hace |

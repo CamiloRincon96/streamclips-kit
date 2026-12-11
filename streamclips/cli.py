@@ -147,9 +147,12 @@ def cmd_conectar(a):
     if a.red == "youtube":
         from .subir import youtube
         youtube.conectar()
-    else:
+    elif a.red == "tiktok":
         from .subir import tiktok
         tiktok.conectar()
+    else:
+        from .subir import meta
+        meta.conectar()
 
 
 def cmd_publicar(a):
@@ -169,7 +172,7 @@ def cmd_calibrar(a):
 
 def cmd_panel(a):
     from .panel import servidor
-    servidor.abrir(_cfg(a), not a.sin_navegador)
+    servidor.abrir(_cfg(a), not a.sin_navegador, a.config)
 
 
 def main(argv=None):
@@ -197,23 +200,23 @@ def main(argv=None):
     sp.add_argument("--cuantos", type=int); sp.add_argument("--plataforma"); sp.set_defaults(f=cmd_cortar)
     sp = s.add_parser("auto", help="todo de una: del enlace a los clips montados"); origen(sp)
     sp.add_argument("--cuantos", type=int); sp.add_argument("--sin-ia", action="store_true")
-    sp.add_argument("--publicar", nargs="*", choices=["youtube", "tiktok"], help="y publicarlos")
+    sp.add_argument("--publicar", nargs="*", choices=["youtube", "tiktok", "facebook", "instagram"], help="y publicarlos")
     sp.set_defaults(f=cmd_auto)
     sp = s.add_parser("vigilar", help="espera a que salgan en vivo y saca clips solo")
     sp.add_argument("urls", nargs="+"); sp.add_argument("--cada", type=float, default=10)
     sp.add_argument("--minutos", type=float, default=30); sp.add_argument("--cuantos", type=int)
     sp.add_argument("--plataforma"); sp.add_argument("--sin-ia", action="store_true")
-    sp.add_argument("--publicar", nargs="*", choices=["youtube", "tiktok"])
+    sp.add_argument("--publicar", nargs="*", choices=["youtube", "tiktok", "facebook", "instagram"])
     sp.set_defaults(f=cmd_vigilar, desde=None, hasta=None)
     sp = s.add_parser("encuadre", help="un cuadro con cuadrícula para ubicar la cámara del streamer")
     sp.add_argument("video"); sp.add_argument("--segundo", type=float, default=30); sp.set_defaults(f=cmd_encuadre)
     sp = s.add_parser("conectar", help="da el permiso de publicar (una vez)")
-    sp.add_argument("red", choices=["youtube", "tiktok"]); sp.set_defaults(f=cmd_conectar)
+    sp.add_argument("red", choices=["youtube", "tiktok", "meta"]); sp.set_defaults(f=cmd_conectar)
     sp = s.add_parser("publicar", help="publica un clip"); sp.add_argument("clip", help="carpeta del clip")
-    sp.add_argument("red", choices=["youtube", "tiktok"]); sp.set_defaults(f=cmd_publicar)
+    sp.add_argument("red", choices=["youtube", "tiktok", "facebook", "instagram"]); sp.set_defaults(f=cmd_publicar)
     s.add_parser("metricas", help="lee las vistas de lo publicado").set_defaults(f=cmd_metricas)
     sp = s.add_parser("calibrar", help="¿tus pesos aciertan? notas contra vistas reales")
-    sp.add_argument("--red", choices=["youtube", "tiktok"]); sp.set_defaults(f=cmd_calibrar)
+    sp.add_argument("--red", choices=["youtube", "tiktok", "facebook", "instagram"]); sp.set_defaults(f=cmd_calibrar)
     sp = s.add_parser("panel", help="abre el panel local"); sp.add_argument("--sin-navegador", action="store_true")
     sp.set_defaults(f=cmd_panel)
 

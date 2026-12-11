@@ -3,16 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Panel de clips</title>
+<title>streamclips</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%224%22 fill=%22%23e2336b%22/%3E%3Cpath d=%22M6 4.5v7l5.5-3.5z%22 fill=%22white%22/%3E%3C/svg%3E">
 <style>
-:root{--bg:#f6f5f2;--card:#fff;--text:#1d1c1a;--muted:#6b6862;--line:#e4e1da;--accent:#e2336b;--ok:#1f8a5b;--bar:#ece9e3}
-@media (prefers-color-scheme:dark){:root{--bg:#141312;--card:#1e1d1b;--text:#eceae5;--muted:#9a968e;--line:#2f2d2a;--accent:#ff5c8d;--ok:#4cc38a;--bar:#2a2926}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;z-index:2}
-h1{font-size:18px;margin:0 auto 0 0}button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:7px 12px;cursor:pointer}
-button.p{background:var(--accent);border-color:var(--accent);color:#fff}button:disabled{opacity:.5}
-nav button.on{border-color:var(--accent);color:var(--accent)}
+:root{--bg:#f6f5f2;--card:#fff;--text:#1d1c1a;--muted:#6b6862;--line:#e4e1da;--accent:#e2336b;--accent-soft:#fde8ef;--ok:#1f8a5b;--ok-soft:#e3f4ec;--warn:#a86a00;--bar:#ece9e3;--code:#f1efea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141312;--card:#1e1d1b;--text:#eceae5;--muted:#9a968e;--line:#2f2d2a;--accent:#ff5c8d;--accent-soft:#3a1d27;--ok:#4cc38a;--ok-soft:#173326;--warn:#e0a640;--bar:#2a2926;--code:#262523}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--accent)}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:3}
+h1{font-size:18px;margin:0 auto 0 0;letter-spacing:-.01em}h1 span{color:var(--accent)}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:7px 12px;cursor:pointer}
+button.p{background:var(--accent);border-color:var(--accent);color:#fff}button:disabled{opacity:.5;cursor:default}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button.on{border-color:var(--accent);color:var(--accent)}
 main{max-width:1200px;margin:0 auto;padding:16px}
+input,select,textarea{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+textarea{min-height:90px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+code,.cmd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:var(--code);border-radius:6px;padding:2px 6px;word-break:break-all}
+/* asistente */
+.asis{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start}
+.pasos{display:flex;flex-direction:column;gap:4px;position:sticky;top:70px}
+.pasos button{text-align:left;border:none;background:none;padding:8px 10px;display:flex;gap:10px;align-items:center;border-radius:8px}
+.pasos button.on{background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.dot{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px}
+.listo .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.opc{font-size:11px;color:var(--muted);margin-left:auto}
+.fase{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.fase h2{margin:0 0 6px;font-size:22px}
+.que{color:var(--muted);margin:0 0 16px}
+.donde{background:var(--ok-soft);border-radius:10px;padding:10px 14px;margin:16px 0;font-size:14px}
+.donde b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ok)}
+ol.guia{padding-left:22px;margin:8px 0}ol.guia li{margin:6px 0}
+.fila{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.estado{font-size:14px;padding:8px 12px;border-radius:8px;margin-top:12px}
+.estado.ok{background:var(--ok-soft);color:var(--ok)}.estado.err{background:var(--accent-soft);color:var(--accent)}.estado.esp{background:var(--code);color:var(--muted)}
+.tabla{width:100%;border-collapse:collapse;font-size:14px}.tabla td{padding:8px;border-top:1px solid var(--line);vertical-align:top}.tabla td:first-child{width:38%;color:var(--muted)}
+.log{background:#111;color:#d6d3cc;border-radius:10px;padding:12px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto;white-space:pre-wrap;margin-top:12px}
+.opcion{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.opcion input{width:auto;margin-top:4px}.opcion small{display:block;color:var(--muted)}
+.peso{display:grid;grid-template-columns:120px 1fr 36px;gap:10px;align-items:center;font-size:14px}
+.peso input{padding:0}
+.aviso{border-left:3px solid var(--warn);padding:6px 12px;color:var(--muted);font-size:14px;margin:12px 0}
+/* clips */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 video{width:100%;aspect-ratio:9/16;background:#000;display:block;max-height:420px;object-fit:contain}
@@ -21,53 +54,276 @@ video{width:100%;aspect-ratio:9/16;background:#000;display:block;max-height:420p
 .fz{display:flex;align-items:baseline;gap:8px}.fz b{font-size:26px;color:var(--accent)}
 .n{display:grid;grid-template-columns:90px 1fr 22px;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
 .bar{height:6px;background:var(--bar);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
-.pub{display:flex;gap:6px;flex-wrap:wrap}.pub a{color:var(--ok);font-size:13px}
+.pub{display:flex;gap:6px;flex-wrap:wrap}.pub a{color:var(--ok);font-size:13px}.pub button{font-size:13px;padding:5px 9px}
 pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;white-space:pre-wrap}
 .vacio{color:var(--muted);text-align:center;padding:48px 16px}
 .err{color:var(--accent);font-size:13px}
+@media (max-width:760px){.asis{grid-template-columns:1fr}.pasos{position:static;flex-direction:row;overflow-x:auto}.pasos button span.tt{display:none}.dos{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Panel de clips</h1>
-  <nav><button id="b-clips" class="on">Clips</button> <button id="b-cal">Calibración</button></nav>
-  <button id="met">Actualizar métricas</button>
+  <h1>stream<span>clips</span></h1>
+  <nav>
+    <button data-tab="conf">Configurar</button>
+    <button data-tab="hacer">Hacer clips</button>
+    <button data-tab="clips">Clips</button>
+    <button data-tab="cal">Calibración</button>
+  </nav>
 </header>
 <main>
-  <section id="clips"><div class="grid" id="grid"></div></section>
+  <section id="conf" hidden><div class="asis"><div class="pasos" id="pasos"></div><div class="fase" id="fase"></div></div></section>
+  <section id="hacer" hidden><div class="fase">
+    <h2>Hacer clips</h2>
+    <p class="que">Pega el enlace de un directo en vivo, de un VOD, o la ruta de un video de tu computador. El panel baja, oye, elige los momentos, los califica y monta los clips. Puedes cerrar esta pestaña: sigue trabajando mientras la ventana de streamclips esté abierta.</p>
+    <label>Enlace o archivo</label><input id="h-origen" placeholder="https://www.twitch.tv/videos/…  ·  https://www.tiktok.com/@usuario/live  ·  C:\videos\directo.mp4">
+    <div class="dos"><div><label>Si está en vivo, cuántos minutos grabar</label><input id="h-min" type="number" value="30" min="5"></div>
+    <div><label>Cuántos clips sacar</label><input id="h-cuantos" type="number" value="3" min="1" max="10"></div></div>
+    <label>Y publicarlos en (opcional)</label><div class="fila" id="h-redes"></div>
+    <div class="fila"><button class="p" id="h-go">Empezar</button><button id="h-stop">Parar</button></div>
+    <div class="donde"><b>Dónde quedan</b><span id="h-donde"></span></div>
+    <div class="log" id="h-log">Aquí vas a ver lo que va haciendo.</div>
+  </div></section>
+  <section id="clips" hidden><div class="fila" style="margin:0 0 14px"><button id="met">Actualizar métricas</button><span class="m">Lee las vistas de lo publicado en cada red.</span></div><div class="grid" id="grid"></div></section>
   <section id="cal" hidden><pre id="caltxt">Cargando…</pre></section>
 </main>
 <script>
 const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(u,cuerpo){try{const r=await fetch(u,cuerpo?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(cuerpo)}:{});return await r.json()}catch(e){return{ok:false,error:"El panel no responde. ¿Cerraste la ventana de streamclips? Vuelve a abrirla."}}}
+const REDES={tiktok:"TikTok",youtube:"YouTube",facebook:"Facebook",instagram:"Instagram"};
+let FASES=[],MAPA=[],actual=null,sondeo=null;
+
+/* ---------- pestañas ---------- */
+function tab(t){document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!==t);document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+  try{localStorage.setItem("tab",t)}catch(e){}
+  if(t==="clips")cargarClips();if(t==="cal")cargarCal();if(t==="hacer")verTrabajo();if(t==="conf")cargarAsis()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+
+/* ---------- asistente ---------- */
+async function cargarAsis(quedarse){
+  const r=await api("/api/asistente");if(!r.fases)return;
+  FASES=r.fases;MAPA=r.mapa;
+  if(!actual||!quedarse){const f=FASES.find(f=>!f.listo&&!f.opcional);actual=actual&&quedarse?actual:(f?f.id:actual||FASES[0].id)}
+  dibujarPasos();dibujarFase();
+}
+function dibujarPasos(){
+  $("#pasos").innerHTML=FASES.map((f,i)=>`<button data-f="${f.id}" class="${f.listo?"listo":""} ${f.id===actual?"on":""}"><span class="dot">${f.listo?"✓":i+1}</span><span class="tt">${esc(f.titulo.replace(/^\d+ · /,""))}</span>${f.opcional?'<span class="opc">opcional</span>':""}</button>`).join("");
+  document.querySelectorAll("#pasos button").forEach(b=>b.onclick=()=>{actual=b.dataset.f;dibujarPasos();dibujarFase()});
+}
+const F=()=>FASES.find(f=>f.id===actual);
+function siguiente(){const i=FASES.findIndex(f=>f.id===actual);if(i<FASES.length-1){actual=FASES[i+1].id;cargarAsis(true)}}
+async function hacer(que,datos,boton){
+  if(boton){boton.disabled=true}
+  const r=await api("/api/asistente",{fase:actual,que,datos});
+  if(boton){boton.disabled=false}
+  const st=$("#f-estado");if(st){st.className="estado "+(r.ok?"ok":"err");st.textContent=r.ok?"Guardado ✓":r.error}
+  return r;
+}
+const donde=(t,extra="")=>`<div class="donde"><b>Dónde queda</b>${esc(t)}${extra}</div>`;
+const copiar=t=>`<span class="cmd">${esc(t)}</span> <button type="button" data-copiar="${esc(t)}" style="padding:2px 8px;font-size:12px">Copiar</button>`;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-copiar]");if(b){navigator.clipboard?.writeText(b.dataset.copiar);b.textContent="Copiado ✓";setTimeout(()=>b.textContent="Copiar",1500)}});
+const pie=(extra="")=>`<div class="fila">${extra}<button data-sig>${F().opcional&&!F().listo?"Saltar por ahora →":"Siguiente →"}</button></div><div id="f-estado"></div>`;
+
+const VISTAS={
+herramientas(f){const d=f.datos;return `
+  <p>Esto es lo que trabaja por debajo. Las obligatorias tienen que estar en ✅; las opcionales solo si vas a usar eso.</p>
+  <table class="tabla">${d.lista.map(h=>`<tr><td>${h.ok?"✅":h.obligatoria?"❌":"➖"} <b>${esc(h.nombre)}</b>${h.obligatoria?"":" <small>(opcional)</small>"}</td><td>${esc(h.para)}${h.ok?"":`<br><small>Para instalarla, en una terminal:</small><br>${copiar(h.instalar)}`}</td></tr>`).join("")}</table>
+  ${f.listo?"":`<div class="aviso">Si falta algo, lo más fácil es volver a correr el instalador (${d.sistema==="Windows"?"<code>scripts\\instalar.ps1</code>":"<code>scripts/instalar.sh</code>"}) y luego tocar «Volver a revisar». Si instalaste ffmpeg recién, cierra y vuelve a abrir streamclips.</div>`}
+  ${donde(f.donde)}${pie('<button data-recargar>Volver a revisar</button>')}`},
+carpeta(f){const d=f.datos;return `
+  <p>Todo lo que haga streamclips queda dentro de la carpeta del proyecto. Cada directo tiene su carpeta, y adentro sus clips:</p>
+  <pre style="margin:0">${esc(d.clips)}/
+  └─ 2026-01-15-nombre-del-directo/
+       ├─ video.mp4          ← lo que se bajó o grabó
+       ├─ palabras.json      ← lo que se dijo, segundo a segundo
+       ├─ candidatos.json    ← los momentos y sus notas
+       └─ clips/
+            └─ m01/
+                 ├─ clip.mp4    ← el clip listo para subir
+                 ├─ portada.jpg
+                 └─ clip.json   ← título, notas, fuerza y dónde se publicó</pre>
+  <label>Nombre de la carpeta de clips (dentro de ${esc(d.raiz)})</label><input id="c-carpeta" value="${esc(d.carpeta)}">
+  ${donde(f.donde)}${pie('<button class="p" data-g>Guardar</button>')}`},
+idioma(f){const d=f.datos;const pl=Object.entries(d.plataformas);return `
+  <label>¿En qué idioma hablan los streamers?</label>
+  <select id="i-idioma">${[["es","Español"],["en","Inglés"],["pt","Portugués"],["fr","Francés"],["de","Alemán"],["it","Italiano"],["auto","Que lo detecte solo"]].map(([k,v])=>`<option value="${k}" ${k===d.idioma?"selected":""}>${v}</option>`).join("")}</select>
+  <label>¿Para qué red cortas principalmente? (cambia la duración sugerida)</label>
+  ${pl.map(([k,p])=>`<label class="opcion"><input type="radio" name="plat" value="${k}" ${k===d.plataforma?"checked":""}><span><b>${esc(p.nombre)}</b> · ${p.duracion_sugerida[0]}-${p.duracion_sugerida[1]} s<small>${esc(p.nota)}</small></span></label>`).join("")}
+  <label>¿Qué tan fino oye? (Whisper, gratis en tu computador)</label>
+  <select id="i-whisper">${[["tiny","Rápido (menos preciso, cualquier computador)"],["base","Rápido y un poco mejor"],["small","Equilibrado (recomendado)"],["medium","Preciso (lento sin tarjeta gráfica)"]].map(([k,v])=>`<option value="${k}" ${k===d.modelo_whisper?"selected":""}>${v}</option>`).join("")}</select>
+  ${donde(f.donde)}${pie('<button class="p" data-g>Guardar</button>')}`},
+ia(f){const d=f.datos;const NOM={juicio:"Juicio",comentable:"Comentable",promesa:"Promesa",se_entiende:"Se entiende",pico:"Pico",arranque:"Arranque"};return `
+  <p>La IA lee lo que se dijo en cada momento, le pone notas de 0 a 10 y escribe el título. Elige una:</p>
+  <label class="opcion"><input type="radio" name="ia" value="claude-cli" ${d.proveedor==="claude-cli"?"checked":""}><span><b>Claude Code</b> ${d.claude?"✅ encontrado":"❌ no está instalado"}<small>Usa tu suscripción de Claude, sin claves. Recomendado si ya lo tienes.</small></span></label>
+  <label class="opcion"><input type="radio" name="ia" value="anthropic" ${d.proveedor==="anthropic"?"checked":""}><span><b>API de Anthropic</b> ${d.clave_anthropic?"✅ clave guardada":""}<small>Pagas por uso (centavos por directo). La clave sale de <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.</small>
+    <input id="ia-clave" type="password" placeholder="${d.clave_anthropic?"(ya hay una guardada: deja vacío para no cambiarla)":"sk-ant-…"}" autocomplete="off" style="margin-top:8px"></span></label>
+  <label class="opcion"><input type="radio" name="ia" value="manual" ${d.proveedor==="manual"?"checked":""}><span><b>A mano</b><small>streamclips te deja un archivo con la pregunta; la pegas en cualquier chat de IA y guardas la respuesta. Sin costo, más lento.</small></span></label>
+  <details style="margin-top:14px"><summary>Los pesos (cuánto cuenta cada nota en la «fuerza»)</summary>
+  <p class="m">Vienen de probar con 69 Shorts publicados: lo que más predijo las vistas fue que se pueda discutir y juzgar al streamer. Cámbialos si tu público es distinto; «Calibración» te dirá si aciertan.</p>
+  ${Object.entries(NOM).map(([k,v])=>`<div class="peso"><span>${v}</span><input type="range" min="0" max="50" value="${d.pesos[k]??0}" data-peso="${k}" oninput="this.nextElementSibling.textContent=this.value"><b>${d.pesos[k]??0}</b></div>`).join("")}
+  <div class="fila"><button data-pesos>Guardar pesos</button></div></details>
+  ${donde(f.donde)}${pie('<button class="p" data-g>Guardar</button>')}`},
+primero(f){return `
+  <p>Prueba con un VOD corto o un video que tengas guardado. La primera vez tarda más: se baja el modelo que oye (una sola vez).</p>
+  <label>Enlace o archivo</label><input id="p-origen" placeholder="https://www.twitch.tv/videos/…  o  /ruta/a/un/video.mp4">
+  <label>Si es un directo en vivo, cuántos minutos grabar</label><input id="p-min" type="number" value="20" min="5">
+  ${donde(f.donde)}
+  <div class="fila"><button class="p" data-empezar>Hacer mis primeros clips</button><button data-sig>Siguiente →</button></div><div id="f-estado"></div>
+  <div class="log" id="p-log">${f.datos.trabajo?esc(f.datos.trabajo.ultimas.join("\n")):"Aquí vas a ver lo que va haciendo, paso a paso."}</div>
+  ${f.listo?'<p>✅ Ya tienes clips. Míralos en la pestaña <a href="#" data-ir="clips">Clips</a>.</p>':""}`},
+tiktok(f){const d=f.datos;return `
+  <p>Cada persona usa <b>su propia app</b> de TikTok (gratis). Así nadie más tiene acceso a tu cuenta.</p>
+  <ol class="guia">
+    <li>Entra a <a href="https://developers.tiktok.com/apps" target="_blank" rel="noopener">developers.tiktok.com → Manage apps</a> con tu cuenta y toca <b>Connect an app</b>.</li>
+    <li>Agrega los productos <b>Login Kit</b> y <b>Content Posting API</b>.</li>
+    <li>En <b>Scopes</b>, marca <code>user.info.basic</code>, <code>video.upload</code>, <code>video.publish</code> y <code>video.list</code>.</li>
+    <li>En Login Kit, plataforma <b>Desktop</b>, en «Redirect URI» pega exactamente: ${copiar(d.redirect)}</li>
+    <li>Mientras TikTok revisa la app, usa <b>Sandbox</b> y agrega tu cuenta como usuario de prueba.</li>
+    <li>Copia el <b>Client key</b> y el <b>Client secret</b> (en «App details») aquí abajo:</li>
+  </ol>
+  <div class="dos"><div><label>Client key ${d.client_key?"✅":""}</label><input id="t-key" placeholder="${d.client_key?"(ya guardada)":""}" autocomplete="off"></div>
+  <div><label>Client secret ${d.client_secret?"✅":""}</label><input id="t-secret" type="password" placeholder="${d.client_secret?"(ya guardada)":""}" autocomplete="off"></div></div>
+  <label>Cómo llegan los clips</label>
+  <label class="opcion"><input type="radio" name="tmodo" value="borrador" ${d.modo!=="directo"?"checked":""}><span><b>Como borrador</b> (recomendado)<small>Te llega una notificación en la app de TikTok; le pones música o texto y publicas con un toque. Hasta 5 pendientes al día.</small></span></label>
+  <label class="opcion"><input type="radio" name="tmodo" value="directo" ${d.modo==="directo"?"checked":""}><span><b>Publicado directo</b><small>Se publica solo. Mientras TikTok no audite tu app, sale como privado.</small></span></label>
+  <div class="fila"><button data-tclaves>Guardar claves</button><button class="p" data-conectar>Conectar mi TikTok</button></div>
+  <p class="m">Al conectar se abre TikTok en otra pestaña: entra con tu cuenta y toca «Autorizar». Vuelve aquí cuando diga que ya puedes cerrarla.</p>
+  ${conexion(d.conexion,f.listo)}${donde(f.donde)}${pie()}`},
+youtube(f){const d=f.datos;return `
+  <p>Usas <b>tu propio</b> proyecto de Google (gratis). Se hace una sola vez, unos 10 minutos:</p>
+  <ol class="guia">
+    <li>Abre <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">Google Cloud → Nuevo proyecto</a>, ponle un nombre y créalo.</li>
+    <li>Activa la <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a> (botón «Habilitar»).</li>
+    <li>En <a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener">Pantalla de consentimiento (Google Auth Platform)</a>: tipo <b>Externo</b>, un nombre, tu correo; y en <b>Público → Usuarios de prueba</b> agrega la cuenta de Google de tu canal.</li>
+    <li>En <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener">Clientes</a> → <b>Crear cliente</b> → tipo <b>App de escritorio</b> → Crear → <b>Descargar JSON</b>.</li>
+    <li>Elige ese archivo aquí: <input type="file" id="y-json" accept=".json,application/json" style="width:auto"> ${d.cliente?"✅ ya hay uno guardado":""}</li>
+  </ol>
+  <label>Cómo se suben</label>
+  <select id="y-priv">${[["private","Privados (los revisas en YouTube Studio y los publicas tú)"],["unlisted","Ocultos (solo con el enlace)"],["public","Públicos de una"]].map(([k,v])=>`<option value="${k}" ${k===d.privacidad?"selected":""}>${v}</option>`).join("")}</select>
+  <div class="fila"><button class="p" data-conectar ${d.cliente?"":"disabled"}>Conectar mi canal</button></div>
+  <p class="m">Se abre Google: entra con la cuenta del canal (si es una cuenta de marca, elige el canal). El aviso «Google no ha verificado esta app» es normal porque la app es tuya: «Configuración avanzada» → «Ir a …» → Continuar.</p>
+  <div class="aviso">Los proyectos nuevos pueden dejar los videos «privados y bloqueados» hasta que pidas la auditoría de la API. Revisa el primero en YouTube Studio.</div>
+  ${conexion(d.conexion,f.listo)}${donde(f.donde)}${pie()}`},
+meta(f){const d=f.datos;const permisos="pages_show_list, pages_read_engagement, pages_manage_posts, read_insights, instagram_basic, instagram_content_publish, instagram_manage_insights, business_management";return `
+  ${f.listo?`<div class="estado ok">Conectado a la página <b>${esc(d.pagina)}</b>${d.instagram?` y a Instagram <b>@${esc(d.instagram)}</b>`:" (sin Instagram unido)"}. Puedes volver a conectar cuando quieras.</div>`:""}
+  <p><b>Antes:</b> tu Instagram tiene que ser <b>profesional</b> (creador o empresa) y estar <b>unido a una página de Facebook</b> que administres. En la app de Instagram: Configuración → Tipo de cuenta y herramientas → Cambiar a cuenta profesional; y en la página de Facebook: Configuración → Cuentas vinculadas → Instagram.</p>
+  <h3>Parte 1 · Tu app de Meta (una vez)</h3>
+  <ol class="guia">
+    <li>Abre <a href="https://developers.facebook.com/apps/creation/" target="_blank" rel="noopener">developers.facebook.com → Crear app</a>. Si te lo pide, conviértete en desarrollador con tu cuenta de Facebook.</li>
+    <li>Caso de uso: <b>Otro</b> → tipo <b>Empresa</b> (Business). Ponle un nombre y créala.</li>
+    <li>En la app, agrega los productos <b>Instagram</b> (la opción «con inicio de sesión de Facebook») y <b>Facebook Login para empresas</b>.</li>
+    <li>Ve a <b>Configuración de la app → Básica</b>. Copia el <b>Identificador de la app</b> y la <b>Clave secreta</b> (toca «Mostrar»):</li>
+  </ol>
+  <div class="dos"><div><label>App ID ${d.app_id?"✅":""}</label><input id="m-app" placeholder="${d.app_id?"(ya guardado)":""}" autocomplete="off"></div>
+  <div><label>Clave secreta ${d.app_secret?"✅":""}</label><input id="m-secret" type="password" placeholder="${d.app_secret?"(ya guardada)":""}" autocomplete="off"></div></div>
+  <h3>Parte 2 · El permiso de tu página</h3>
+  <ol class="guia">
+    <li>Abre el <a href="https://developers.facebook.com/tools/explorer/" target="_blank" rel="noopener">Explorador de la Graph API</a>.</li>
+    <li>Arriba a la derecha, en «App de Meta», elige <b>tu app</b>. En «Usuario o página», <b>Token de usuario</b>.</li>
+    <li>En «Permisos», agrega estos (puedes pegarlos de uno en uno): ${copiar(permisos)}</li>
+    <li>Toca <b>Generate Access Token</b>. En la ventana, marca <b>tu página</b> y <b>tu Instagram</b> y acepta.</li>
+    <li>Copia el token largo que aparece y pégalo aquí:</li>
+  </ol>
+  <label>Token del Explorador</label><input id="m-token" type="password" placeholder="EAAG…" autocomplete="off">
+  <div class="fila"><button class="p" data-paginas>Buscar mis páginas</button></div>
+  ${d.paginas?`<label>¿Cuál página uso?</label>${d.paginas.map((p,i)=>`<label class="opcion"><input type="radio" name="mpag" value="${esc(p.id)}" ${i===0?"checked":""}><span><b>${esc(p.nombre)}</b><small>Instagram: ${p.instagram?"@"+esc(p.instagram):"ninguno unido (solo podrás publicar en Facebook)"}</small></span></label>`).join("")}<div class="fila"><button class="p" data-elegir>Usar esta página</button></div>`:""}
+  <p class="m">El token que pegas dura 1 hora; streamclips lo cambia por el de tu página, que no vence mientras no cambies la contraseña ni quites el permiso. Meta deja 30 reels al día por la API en Facebook y 100 en Instagram.</p>
+  ${donde(f.donde)}${pie()}`},
+auto(f){const d=f.datos;return `
+  <p>Pon los enlaces de los directos que quieres vigilar (Twitch, Kick, YouTube o TikTok LIVE, uno por línea). Cada pocos minutos streamclips mira si están en vivo; si sí, graba, saca los clips y, si quieres, los publica.</p>
+  <label>Enlaces (uno por línea)</label><textarea id="a-urls" placeholder="https://www.twitch.tv/usuario&#10;https://www.tiktok.com/@usuario/live">${esc((d.urls||[]).join("\n"))}</textarea>
+  <div class="dos"><div><label>Mirar cada (minutos)</label><input id="a-cada" type="number" min="2" value="${d.cada}"></div><div><label>Grabar (minutos)</label><input id="a-min" type="number" min="5" value="${d.minutos}"></div></div>
+  <label>Publicar solo en</label><div class="fila">${Object.entries(REDES).map(([k,v])=>`<label style="display:flex;gap:6px;align-items:center;margin:0;color:var(--text)"><input type="checkbox" data-red-auto="${k}" ${(d.publicar||[]).includes(k)?"checked":""} style="width:auto">${v}</label>`).join("")}</div>
+  <div class="fila"><button data-g>Guardar</button>${d.corriendo?'<button data-apagar>Apagar la vigilancia</button><span class="estado ok" style="margin:0">● Vigilando</span>':'<button class="p" data-encender>Encender la vigilancia</button>'}</div>
+  <div class="aviso">Vigila mientras <b>la ventana de streamclips esté abierta</b> y el computador despierto. Si quieres que arranque sola al prender el computador, mira <code>curso/10-automatizar.md</code>.</div>
+  ${donde(f.donde)}${pie()}<div class="log" id="a-log"></div>`},
+listo(f){return `
+  <p>${f.listo?"🎉 Ya está todo listo.":"Esto es dónde queda cada cosa."} Guarda esta tabla: es el mapa de tu streamclips.</p>
+  <table class="tabla">${f.datos.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</table>
+  <h3>El día a día</h3><ol class="guia">
+    <li>Doble clic en <b>«Abrir streamclips»</b> en la carpeta del proyecto. Se abre una ventana (déjala abierta) y este panel.</li>
+    <li>En <b>Hacer clips</b> pegas un enlace, o dejas la vigilancia encendida.</li>
+    <li>En <b>Clips</b> miras cada uno y lo publicas con un botón (o se publican solos si lo elegiste).</li>
+    <li>Cada semana, «Actualizar métricas» y mira <b>Calibración</b>: te dice si tus pesos aciertan.</li>
+  </ol>`}
+};
+function conexion(c,listo){if(c)return `<div class="estado ${c.estado==="ok"?"ok":c.estado==="error"?"err":"esp"}">${c.estado==="esperando"?"⏳ ":c.estado==="ok"?"✅ ":"⚠️ "}${esc(c.mensaje)}</div>`;return listo?'<div class="estado ok">✅ Conectado.</div>':""}
+
+function dibujarFase(){
+  const f=F();if(!f)return;
+  $("#fase").innerHTML=`<h2>${esc(f.titulo)}</h2><p class="que">${esc(f.que)}</p>${VISTAS[f.id](f)}`;
+  const raiz=$("#fase");
+  raiz.querySelector("[data-sig]")?.addEventListener("click",siguiente);
+  raiz.querySelector("[data-recargar]")?.addEventListener("click",()=>cargarAsis(true));
+  raiz.querySelectorAll("[data-ir]").forEach(a=>a.onclick=e=>{e.preventDefault();tab(a.dataset.ir)});
+  const g=raiz.querySelector("[data-g]");
+  if(g)g.onclick=async()=>{const r=await hacer("guardar",datosDe(f.id),g);if(r.ok){if(f.id==="auto")cargarAsis(true);else siguiente()}};
+  raiz.querySelector("[data-pesos]")?.addEventListener("click",e=>{const p={};raiz.querySelectorAll("[data-peso]").forEach(i=>p[i.dataset.peso]=i.value);hacer("pesos",p,e.target)});
+  raiz.querySelector("[data-tclaves]")?.addEventListener("click",async e=>{const r=await hacer("claves",{client_key:$("#t-key").value,client_secret:$("#t-secret").value,modo:raiz.querySelector("[name=tmodo]:checked")?.value},e.target);if(r.ok)cargarAsis(true)});
+  raiz.querySelector("#y-json")?.addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;const r=await hacer("cliente",{json:await file.text()});if(r.ok)cargarAsis(true)});
+  raiz.querySelector("[data-conectar]")?.addEventListener("click",async e=>{
+    if(f.id==="tiktok"&&($("#t-key").value||$("#t-secret").value)){const r=await hacer("claves",{client_key:$("#t-key").value,client_secret:$("#t-secret").value,modo:raiz.querySelector("[name=tmodo]:checked")?.value});if(!r.ok)return}
+    const r=await hacer("conectar",f.id==="youtube"?{privacidad:$("#y-priv").value}:{},e.target);if(r.ok)vigilarConexion()});
+  raiz.querySelector("[data-paginas]")?.addEventListener("click",async e=>{e.target.textContent="Buscando…";const r=await hacer("paginas",{app_id:$("#m-app").value,app_secret:$("#m-secret").value,token:$("#m-token").value},e.target);e.target.textContent="Buscar mis páginas";if(r.ok)cargarAsis(true)});
+  raiz.querySelector("[data-elegir]")?.addEventListener("click",async e=>{const r=await hacer("elegir",{id:raiz.querySelector("[name=mpag]:checked")?.value},e.target);if(r.ok)cargarAsis(true)});
+  raiz.querySelector("[data-empezar]")?.addEventListener("click",async e=>{const r=await hacer("empezar",{origen:$("#p-origen").value,minutos:$("#p-min").value},e.target);if(r.ok)seguirLog("primer-clip","#p-log",()=>cargarAsis(true))});
+  raiz.querySelector("[data-encender]")?.addEventListener("click",async e=>{await hacer("guardar",datosDe("auto"));const r=await hacer("encender",{},e.target);if(r.ok){cargarAsis(true);setTimeout(()=>seguirLog("vigilar","#a-log"),300)}});
+  raiz.querySelector("[data-apagar]")?.addEventListener("click",async e=>{await hacer("apagar",{},e.target);cargarAsis(true)});
+  if(f.id==="auto")seguirLog("vigilar","#a-log");
+  if(f.id==="primero"&&f.datos.trabajo?.corriendo)seguirLog("primer-clip","#p-log",()=>cargarAsis(true));
+}
+function datosDe(id){const r=$("#fase");
+  if(id==="carpeta")return{carpeta:$("#c-carpeta").value};
+  if(id==="idioma")return{idioma:$("#i-idioma").value,plataforma:r.querySelector("[name=plat]:checked")?.value,modelo_whisper:$("#i-whisper").value};
+  if(id==="ia")return{proveedor:r.querySelector("[name=ia]:checked")?.value||"manual",clave:$("#ia-clave").value};
+  if(id==="auto")return{urls:$("#a-urls").value,cada:$("#a-cada").value,minutos:$("#a-min").value,publicar:[...r.querySelectorAll("[data-red-auto]:checked")].map(i=>i.dataset.redAuto)};
+  return{}}
+function vigilarConexion(){clearInterval(sondeo);let n=0;sondeo=setInterval(async()=>{const id=actual;const r=await api("/api/asistente");FASES=r.fases;const c=F()?.datos?.conexion;if(id!==actual)return;dibujarPasos();dibujarFase();if(!c||c.estado!=="esperando"||++n>150)clearInterval(sondeo)},2000)}
+
+/* ---------- registros en vivo ---------- */
+const sigo={};
+function seguirLog(nombre,sel,alTerminar){clearInterval(sigo[sel]);const paso=async()=>{const t=(await api("/api/trabajos"))[nombre];const el=$(sel);if(!el){clearInterval(sigo[sel]);return}
+  if(t){el.textContent=t.ultimas.join("\n")+(t.corriendo?"\n…":"\n— terminó —");el.scrollTop=el.scrollHeight}
+  if(t&&!t.corriendo){clearInterval(sigo[sel]);alTerminar&&alTerminar()}};paso();sigo[sel]=setInterval(paso,2000)}
+
+/* ---------- hacer clips ---------- */
+$("#h-redes").innerHTML=Object.entries(REDES).map(([k,v])=>`<label style="display:flex;gap:6px;align-items:center;margin:0;color:var(--text)"><input type="checkbox" data-hred="${k}" style="width:auto">${v}</label>`).join("");
+async function verTrabajo(){const r=await api("/api/asistente");if(r.mapa)$("#h-donde").textContent=r.mapa.find(m=>m[0]==="Tus clips")?.[1]||"";seguirLog("clips","#h-log")}
+$("#h-go").onclick=async()=>{const r=await api("/api/trabajos/empezar",{origen:$("#h-origen").value,minutos:$("#h-min").value,cuantos:$("#h-cuantos").value,publicar:[...document.querySelectorAll("[data-hred]:checked")].map(i=>i.dataset.hred)});
+  if(!r.ok){$("#h-log").textContent="⚠️ "+r.error;return}seguirLog("clips","#h-log")};
+$("#h-stop").onclick=async()=>{await api("/api/trabajos/parar",{nombre:"clips"});seguirLog("clips","#h-log")};
+
+/* ---------- clips ---------- */
 const NOM={pico:"pico",juicio:"juicio",comentable:"comentable",promesa:"promesa",se_entiende:"se entiende",arranque:"arranque",prediccion:"predicción"};
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-async function api(u,cuerpo){const r=await fetch(u,cuerpo?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(cuerpo)}:{});return r.json()}
 function tarjeta(c){
   const notas=Object.keys(NOM).map(k=>`<div class="n"><span>${NOM[k]}</span><span class="bar"><i style="width:${(c.notas[k]||0)*10}%"></i></span><span>${c.notas[k]??"–"}</span></div>`).join("");
-  const pub=Object.entries(c.publicado).map(([r,p])=>`<a href="${esc(p.url||"#")}" target="_blank" rel="noopener">${r}${c.vistas[r]!=null?" · "+c.vistas[r].toLocaleString()+" vistas":""}</a>`).join("");
+  const pub=Object.entries(c.publicado).map(([r,p])=>`<a href="${esc(p.url||"#")}" target="_blank" rel="noopener">${REDES[r]||r}${c.vistas[r]!=null?" · "+c.vistas[r].toLocaleString()+" vistas":""}</a>`).join("");
+  const botones=Object.entries(REDES).filter(([r])=>!c.publicado[r]).map(([r,v])=>`<button data-r="${esc(c.ruta)}" data-red="${r}">Subir a ${v}</button>`).join("");
   return `<article class="card"><video src="${c.video}" poster="${c.portada}" controls preload="none" playsinline></video>
   <div class="in"><div class="fz"><b>${c.fuerza??"–"}</b><span class="m">fuerza · ${c.duracion??"?"} s</span></div>
   <div class="t">${esc((c.titulo||"").replaceAll("*",""))}</div>
   <div class="m">${esc((c.caja||"").replaceAll("*",""))}</div>${notas}
   <div class="m">${esc(c.por_que)}</div>
-  <div class="pub">${pub}</div>
-  <div class="pub"><button data-r="${esc(c.ruta)}" data-red="youtube">Subir a YouTube</button><button data-r="${esc(c.ruta)}" data-red="tiktok">Subir a TikTok</button></div>
+  <div class="pub">${pub}</div><div class="pub">${botones}</div>
   <div class="err"></div></div></article>`}
-async function cargar(){
+async function cargarClips(){
   const clips=await api("/api/clips");
-  $("#grid").innerHTML=clips.length?clips.map(tarjeta).join(""):`<p class="vacio">Todavía no hay clips. Prueba en la terminal:<br><code>streamclips auto &lt;enlace del directo&gt;</code></p>`;
+  $("#grid").innerHTML=Array.isArray(clips)&&clips.length?clips.map(tarjeta).join(""):`<p class="vacio">Todavía no hay clips. Ve a <a href="#" onclick="tab('hacer');return false">Hacer clips</a> y pega un enlace.</p>`;
 }
 document.addEventListener("click",async e=>{
   const b=e.target.closest("button[data-red]");if(!b)return;
-  if(!confirm(`¿Subir este clip a ${b.dataset.red}?`))return;
-  b.disabled=true;b.textContent="Subiendo…";
+  if(!confirm(`¿Subir este clip a ${REDES[b.dataset.red]}?`))return;
+  b.disabled=true;b.textContent="Subiendo… (puede tardar unos minutos)";
   const r=await api("/api/publicar",{ruta:b.dataset.r,red:b.dataset.red});
-  if(r.error){b.closest(".in").querySelector(".err").textContent=r.error;b.disabled=false;b.textContent="Reintentar"}else cargar();
+  if(r.error){b.closest(".in").querySelector(".err").textContent=r.error;b.disabled=false;b.textContent="Reintentar"}else cargarClips();
 });
-$("#met").onclick=async()=>{$("#met").disabled=true;await api("/api/metricas",{});$("#met").disabled=false;cargar()};
-$("#b-clips").onclick=()=>{$("#clips").hidden=false;$("#cal").hidden=true;$("#b-clips").classList.add("on");$("#b-cal").classList.remove("on")};
-$("#b-cal").onclick=async()=>{$("#clips").hidden=true;$("#cal").hidden=false;$("#b-cal").classList.add("on");$("#b-clips").classList.remove("on");$("#caltxt").textContent=(await api("/api/calibracion")).texto};
-cargar();
+$("#met").onclick=async()=>{$("#met").disabled=true;$("#met").textContent="Leyendo…";await api("/api/metricas",{});$("#met").disabled=false;$("#met").textContent="Actualizar métricas";cargarClips()};
+async function cargarCal(){$("#caltxt").textContent=(await api("/api/calibracion")).texto||"Sin datos todavía."}
+
+/* ---------- al abrir ---------- */
+(async()=>{const r=await api("/api/asistente");let t=null;try{t=localStorage.getItem("tab")}catch(e){}
+  const falta=r.fases&&r.fases.some(f=>!f.listo&&!f.opcional);tab(falta?"conf":(t||"clips"))})();
 </script>
 </body>
 </html>

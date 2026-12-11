@@ -28,7 +28,13 @@ def publicar(carpeta, red, cfg):
         from .subir import tiktok
         tags = " ".join("#" + t.lstrip("#") for t in cfg["subir"].get("hashtags") or [])
         res = tiktok.subir(video, f"{titulo} {tags}".strip(), cfg["subir"]["modo_tiktok"])
+    elif red == "facebook":
+        from .subir import meta
+        res = meta.subir_facebook(video, descripcion(d, cfg), titulo)
+    elif red == "instagram":
+        from .subir import meta
+        res = meta.subir_instagram(video, descripcion(d, cfg))
     else:
-        raise SystemExit(f"Red «{red}» sin publicación automática todavía (curso/08-otras-redes.md).")
+        raise SystemExit(f"Red «{red}» desconocida: youtube, tiktok, facebook o instagram.")
     catalogo.anotar_publicado(carpeta, red, res)
     return res

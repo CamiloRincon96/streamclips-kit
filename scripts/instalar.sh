@@ -21,5 +21,10 @@ fi
 .venv/bin/python -m pip install --upgrade pip >/dev/null
 .venv/bin/python -m pip install -e ".[todo]"
 .venv/bin/streamclips iniciar
+chmod +x "Abrir streamclips.command" 2>/dev/null || true
 echo
-echo "Listo. Para usarlo, en esta carpeta:  source .venv/bin/activate  y luego  streamclips doctor"
+echo "================================================================"
+echo "  Listo. Ahora se abre el panel en tu navegador con el asistente."
+echo "  La próxima vez: doble clic en «Abrir streamclips.command»."
+echo "================================================================"
+.venv/bin/streamclips panel

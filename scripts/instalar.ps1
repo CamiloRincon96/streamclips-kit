@@ -19,4 +19,8 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[todo]"
 .\.venv\Scripts\streamclips.exe iniciar
 Write-Host ""
-Write-Host "Listo. Para usarlo, en esta carpeta:  .\.venv\Scripts\Activate.ps1  y luego  streamclips doctor"
+Write-Host "================================================================"
+Write-Host "  Listo. Ahora se abre el panel en tu navegador con el asistente."
+Write-Host "  La proxima vez: doble clic en 'Abrir streamclips.bat'."
+Write-Host "================================================================"
+.\.venv\Scripts\streamclips.exe panel
