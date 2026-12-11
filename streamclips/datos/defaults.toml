@@ -1,0 +1,65 @@
+# Valores por defecto. No edites este archivo: copia config.ejemplo.toml a config.toml y cambia ahí lo que quieras.
+
+[proyecto]
+carpeta = "clips"            # dónde se guarda cada directo y sus clips
+idioma = "es"                # idioma del streamer (Whisper): es, en, pt…
+plataforma = "tiktok"        # para qué plataforma se cortan los clips (ver `streamclips plataformas`)
+
+[oido]
+modelo_whisper = "small"     # tiny | base | small | medium | large-v3 (más grande = mejor y más lento)
+dispositivo = "auto"         # auto | cpu | cuda
+
+[momentos]
+candidatos = 8               # cuántos momentos se proponen por directo
+ventana_s = 45               # largo de cada momento candidato (se ajusta a la plataforma)
+separacion_s = 90            # distancia mínima entre dos candidatos
+palabras_fuertes = ["no puede ser", "qué", "mira", "noo", "jajaja", "dios", "what", "bro", "no way", "oh my god", "lol"]
+
+[ia]
+# Quién califica los momentos y escribe títulos:
+#   "claude-cli"  → usa el comando `claude` (Claude Code) si está instalado
+#   "anthropic"   → API de Anthropic (ANTHROPIC_API_KEY en .env)
+#   "manual"      → escribe el pedido en un archivo para que lo pegues tú en cualquier chat
+proveedor = "claude-cli"
+modelo = "claude-sonnet-5-5"
+
+# Los pesos de la «fuerza» (0-100). Salieron de probar a ciegas 69 Shorts contra sus vistas reales
+# (curso/04-los-pesos.md): lo que más separa lo que despega es que se discuta y que se le pueda juzgar al streamer.
+# Cámbialos a tu gusto y mide con `streamclips calibrar` si aciertan con TUS videos.
+[pesos]
+juicio = 25         # se le puede juzgar: se contradice, culpa a otro, jura algo que el video desmiente
+comentable = 25     # hay dos bandos: la gente va a discutir en los comentarios
+promesa = 20        # el título promete algo concreto que dan ganas de ver, y el video lo cumple
+se_entiende = 15    # quien no conoce al streamer entiende en 3 s qué pasa
+pico = 10           # el streamer explota, grita, se ríe a gritos, hace algo fuerte
+arranque = 5        # del segundo 0 al 12 pasa algo (no una explicación)
+
+[puertas]
+fuerza_min = 6      # «momento suave» = pico, juicio y comentable los tres por debajo de esto → no se corta
+clips_por_directo = 3
+
+[video]
+ancho = 1080
+alto = 1920
+fps = 30
+crf = 18
+diseno = "auto"     # auto | pila (cámara arriba, juego abajo) | completo (recorte al centro) | juego
+# Dónde está la cámara del streamer en el directo, en fracciones del cuadro (x, y, ancho, alto).
+# Déjalo vacío para que el diseño sea "completo". `streamclips encuadre <video>` te ayuda a sacarlo.
+camara = []
+fuente = "Arial"
+color_titulo = "#FFFFFF"
+fondo_titulo = "#000000"
+color_activa = "#FFE14D"     # la palabra que se está diciendo
+palabras_por_linea = 3
+musica = ""                  # ruta a una canción con licencia libre (opcional)
+volumen_musica = 0.12
+
+[subir]
+privacidad_youtube = "private"     # private | unlisted | public (empieza en private hasta confiar)
+modo_tiktok = "borrador"           # borrador (llega a la app para terminarlo) | directo (necesita app auditada)
+hashtags = ["clips", "streamer"]
+credito = ""                       # p. ej. "Créditos: twitch.tv/usuario" (va en la descripción)
+
+[panel]
+puerto = 8765

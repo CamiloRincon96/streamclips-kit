@@ -1,0 +1,15 @@
+# claves y permisos: nunca a git
+.env
+.secretos/
+*.token.json
+client_secret*.json
+# lo que produces
+clips/
+config.toml
+# python
+__pycache__/
+*.egg-info/
+.venv/
+build/
+dist/
+.DS_Store

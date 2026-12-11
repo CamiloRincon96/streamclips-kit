@@ -1,0 +1,29 @@
+# Sugerencias por plataforma. Son sugerencias: la duración y el formato los decides tú en config.toml.
+
+[tiktok]
+nombre = "TikTok"
+duracion_sugerida = [15, 45]
+duracion_max = 600
+nota = "Lo corto engancha más; 15-25 s para una sola idea, hasta 60 s si es una historia. El texto del título va arriba y lejos de los botones de la derecha."
+zona_segura = { arriba = 0.10, abajo = 0.20, derecha = 0.15 }
+
+[youtube]
+nombre = "YouTube Shorts"
+duracion_sugerida = [20, 55]
+duracion_max = 180
+nota = "Un Short puede durar hasta 3 minutos, pero lo que más se ve suele estar entre 20 y 55 s. La miniatura se puede poner por la API."
+zona_segura = { arriba = 0.08, abajo = 0.20, derecha = 0.15 }
+
+[instagram]
+nombre = "Instagram Reels"
+duracion_sugerida = [15, 40]
+duracion_max = 180
+nota = "Instagram toma el primer cuadro como portada si no subes una. Publicar por la API pide una cuenta profesional y una app de Meta."
+zona_segura = { arriba = 0.10, abajo = 0.22, derecha = 0.15 }
+
+[facebook]
+nombre = "Facebook Reels"
+duracion_sugerida = [15, 60]
+duracion_max = 90
+nota = "Se sube a una página con la Graph API (token de página)."
+zona_segura = { arriba = 0.10, abajo = 0.20, derecha = 0.15 }

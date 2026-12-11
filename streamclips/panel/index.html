@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de clips</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--text:#1d1c1a;--muted:#6b6862;--line:#e4e1da;--accent:#e2336b;--ok:#1f8a5b;--bar:#ece9e3}
+@media (prefers-color-scheme:dark){:root{--bg:#141312;--card:#1e1d1b;--text:#eceae5;--muted:#9a968e;--line:#2f2d2a;--accent:#ff5c8d;--ok:#4cc38a;--bar:#2a2926}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;z-index:2}
+h1{font-size:18px;margin:0 auto 0 0}button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:7px 12px;cursor:pointer}
+button.p{background:var(--accent);border-color:var(--accent);color:#fff}button:disabled{opacity:.5}
+nav button.on{border-color:var(--accent);color:var(--accent)}
+main{max-width:1200px;margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+video{width:100%;aspect-ratio:9/16;background:#000;display:block;max-height:420px;object-fit:contain}
+.in{padding:12px;display:flex;flex-direction:column;gap:8px}
+.t{font-weight:600}.m{color:var(--muted);font-size:13px}
+.fz{display:flex;align-items:baseline;gap:8px}.fz b{font-size:26px;color:var(--accent)}
+.n{display:grid;grid-template-columns:90px 1fr 22px;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+.bar{height:6px;background:var(--bar);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.pub{display:flex;gap:6px;flex-wrap:wrap}.pub a{color:var(--ok);font-size:13px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;white-space:pre-wrap}
+.vacio{color:var(--muted);text-align:center;padding:48px 16px}
+.err{color:var(--accent);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Panel de clips</h1>
+  <nav><button id="b-clips" class="on">Clips</button> <button id="b-cal">Calibración</button></nav>
+  <button id="met">Actualizar métricas</button>
+</header>
+<main>
+  <section id="clips"><div class="grid" id="grid"></div></section>
+  <section id="cal" hidden><pre id="caltxt">Cargando…</pre></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const NOM={pico:"pico",juicio:"juicio",comentable:"comentable",promesa:"promesa",se_entiende:"se entiende",arranque:"arranque",prediccion:"predicción"};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function api(u,cuerpo){const r=await fetch(u,cuerpo?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(cuerpo)}:{});return r.json()}
+function tarjeta(c){
+  const notas=Object.keys(NOM).map(k=>`<div class="n"><span>${NOM[k]}</span><span class="bar"><i style="width:${(c.notas[k]||0)*10}%"></i></span><span>${c.notas[k]??"–"}</span></div>`).join("");
+  const pub=Object.entries(c.publicado).map(([r,p])=>`<a href="${esc(p.url||"#")}" target="_blank" rel="noopener">${r}${c.vistas[r]!=null?" · "+c.vistas[r].toLocaleString()+" vistas":""}</a>`).join("");
+  return `<article class="card"><video src="${c.video}" poster="${c.portada}" controls preload="none" playsinline></video>
+  <div class="in"><div class="fz"><b>${c.fuerza??"–"}</b><span class="m">fuerza · ${c.duracion??"?"} s</span></div>
+  <div class="t">${esc((c.titulo||"").replaceAll("*",""))}</div>
+  <div class="m">${esc((c.caja||"").replaceAll("*",""))}</div>${notas}
+  <div class="m">${esc(c.por_que)}</div>
+  <div class="pub">${pub}</div>
+  <div class="pub"><button data-r="${esc(c.ruta)}" data-red="youtube">Subir a YouTube</button><button data-r="${esc(c.ruta)}" data-red="tiktok">Subir a TikTok</button></div>
+  <div class="err"></div></div></article>`}
+async function cargar(){
+  const clips=await api("/api/clips");
+  $("#grid").innerHTML=clips.length?clips.map(tarjeta).join(""):`<p class="vacio">Todavía no hay clips. Prueba en la terminal:<br><code>streamclips auto &lt;enlace del directo&gt;</code></p>`;
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-red]");if(!b)return;
+  if(!confirm(`¿Subir este clip a ${b.dataset.red}?`))return;
+  b.disabled=true;b.textContent="Subiendo…";
+  const r=await api("/api/publicar",{ruta:b.dataset.r,red:b.dataset.red});
+  if(r.error){b.closest(".in").querySelector(".err").textContent=r.error;b.disabled=false;b.textContent="Reintentar"}else cargar();
+});
+$("#met").onclick=async()=>{$("#met").disabled=true;await api("/api/metricas",{});$("#met").disabled=false;cargar()};
+$("#b-clips").onclick=()=>{$("#clips").hidden=false;$("#cal").hidden=true;$("#b-clips").classList.add("on");$("#b-cal").classList.remove("on")};
+$("#b-cal").onclick=async()=>{$("#clips").hidden=true;$("#cal").hidden=false;$("#b-cal").classList.add("on");$("#b-clips").classList.remove("on");$("#caltxt").textContent=(await api("/api/calibracion")).texto};
+cargar();
+</script>
+</body>
+</html>

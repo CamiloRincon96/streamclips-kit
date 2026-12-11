@@ -1,0 +1,39 @@
+# Tu configuración. Solo pon lo que quieras cambiar: lo demás sale de streamclips/datos/defaults.toml.
+# Las claves (API keys, tokens) NUNCA van aquí: van en .env.
+
+[proyecto]
+idioma = "es"            # idioma del streamer: es, en, pt…
+plataforma = "tiktok"    # tiktok | youtube | instagram | facebook  (`streamclips plataformas` da sugerencias)
+
+[oido]
+modelo_whisper = "small" # tiny (rápido) … large-v3 (mejor)
+
+[ia]
+proveedor = "claude-cli" # claude-cli | anthropic | manual
+
+# Los pesos (suman lo que quieras; se normalizan). Mide si aciertan con `streamclips calibrar`.
+[pesos]
+juicio = 25
+comentable = 25
+promesa = 20
+se_entiende = 15
+pico = 10
+arranque = 5
+
+[puertas]
+fuerza_min = 6
+clips_por_directo = 3
+
+[video]
+diseno = "auto"          # auto | pila | completo | juego
+# Si el directo es horizontal y tiene la cámara del streamer en una esquina, ponla aquí para el diseño «pila»
+# (x, y, ancho, alto en fracciones del cuadro). Ejemplo, cámara arriba a la izquierda:
+# camara = [0.0, 0.0, 0.25, 0.30]
+palabras_por_linea = 3
+color_activa = "#FFE14D"
+
+[subir]
+privacidad_youtube = "private"
+modo_tiktok = "borrador"   # borrador | directo
+hashtags = ["clips", "streamer"]
+credito = ""                       # p. ej. "Créditos: twitch.tv/usuario" (va en la descripción)
