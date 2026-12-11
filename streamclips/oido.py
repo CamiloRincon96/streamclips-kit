@@ -2,6 +2,7 @@
 import array
 import json
 import math
+import os
 import wave
 from pathlib import Path
 
@@ -23,21 +24,35 @@ def transcribir(carpeta, cfg):
     salida = carpeta / "palabras.json"
     if salida.exists():
         return json.loads(salida.read_text(encoding="utf-8"))
-    from faster_whisper import WhisperModel
+    os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")  # Windows sin modo desarrollador: copia en vez de enlazar
     wav = extraer_audio(carpeta)
     o = cfg["oido"]
+    idioma = cfg["proyecto"].get("idioma")
+    idioma = None if idioma in (None, "", "auto") else idioma
     disp = o.get("dispositivo", "auto")
-    modelo = WhisperModel(o.get("modelo_whisper", "small"), device=disp,
-                          compute_type="int8" if disp in ("auto", "cpu") else "float16")
     print(f"Oyendo con Whisper «{o.get('modelo_whisper')}» (la primera vez baja el modelo)…")
-    segmentos, _ = modelo.transcribe(leer_wav(wav), language=cfg["proyecto"].get("idioma") or None, word_timestamps=True,
-                                     vad_filter=True)
+    try:
+        segmentos = _oir(wav, o, disp, idioma)
+    except (RuntimeError, OSError) as e:
+        if disp == "cpu":
+            raise
+        # una tarjeta NVIDIA sin CUDA 12 / cuDNN 9 instalados (lo normal en Windows) falla aquí: se sigue con el procesador
+        print(f"La tarjeta gráfica no sirvió ({str(e)[:120]}); sigo con el procesador (más lento, igual de bien).")
+        segmentos = _oir(wav, o, "cpu", idioma)
     palabras = []
     for seg in segmentos:
         for w in seg.words or []:
             palabras.append({"w": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2)})
     salida.write_text(json.dumps(palabras, ensure_ascii=False), encoding="utf-8")
     return palabras
+
+
+def _oir(wav, o, disp, idioma):
+    from faster_whisper import WhisperModel
+    modelo = WhisperModel(o.get("modelo_whisper", "small"), device=disp,
+                          compute_type="int8" if disp in ("auto", "cpu") else "float16")
+    segmentos, _ = modelo.transcribe(leer_wav(wav), language=idioma, word_timestamps=True, vad_filter=True)
+    return list(segmentos)  # se oye aquí, para que un fallo de la tarjeta salga dentro del try
 
 
 def leer_wav(wav):
@@ -53,7 +68,7 @@ def volumen_por_segundo(carpeta):
     carpeta = Path(carpeta)
     cache = carpeta / "volumen.json"
     if cache.exists():
-        return json.loads(cache.read_text())
+        return json.loads(cache.read_text(encoding="utf-8"))
     wav = extraer_audio(carpeta)
     niveles = []
     with wave.open(str(wav), "rb") as w:

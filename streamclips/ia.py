@@ -56,8 +56,9 @@ def _json_de(texto):
 def preguntar(texto, cfg, carpeta):
     """Le pasa el pedido a la IA configurada y devuelve su respuesta (texto)."""
     prov = cfg["ia"]["proveedor"]
-    if prov == "claude-cli" and shutil.which("claude"):
-        r = subprocess.run(["claude", "-p", "--output-format", "text"], input=texto, capture_output=True, text=True,
+    claude = shutil.which("claude")  # en Windows es claude.cmd: hay que llamarlo por su ruta completa
+    if prov == "claude-cli" and claude:
+        r = subprocess.run([claude, "-p", "--output-format", "text"], input=texto, capture_output=True, text=True,
                            encoding="utf-8", timeout=900)
         if r.returncode == 0 and r.stdout.strip():
             return r.stdout

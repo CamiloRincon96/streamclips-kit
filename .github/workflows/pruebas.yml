@@ -16,3 +16,46 @@ jobs:
       - run: python -m pip install pillow
       - run: python -m unittest discover -s pruebas -v
       - run: python -m streamclips --help
+
+  # Instala como lo haría una persona en Windows y hace un clip de punta a punta (sin IA ni internet de terceros,
+  # salvo el modelo de Whisper). En un PC normal ffmpeg y Python los pone winget; el runner de GitHub no tiene winget.
+  instalador-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg
+        run: choco install ffmpeg -y --no-progress
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar (scripts\instalar.ps1)
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts\instalar.ps1 -SinPanel; if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: doctor
+        shell: powershell
+        run: .venv\Scripts\streamclips.exe doctor; if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: Un clip de punta a punta (voz de Windows, sin IA)
+        shell: pwsh
+        run: |
+          $env:PYTHONUTF8 = "1"
+          .venv\Scripts\python.exe -c "from streamclips import ajustes; ajustes.poner('oido', modelo_whisper='tiny'); ajustes.poner('proyecto', idioma='en', carpeta='clips')"
+          Add-Type -AssemblyName System.Speech
+          $voz = New-Object System.Speech.Synthesis.SpeechSynthesizer
+          $voz.SetOutputToWaveFile("$PWD\voz.wav")
+          $voz.Speak(("No way. This is insane. I can not believe what just happened. " * 25))
+          $voz.Dispose()
+          ffmpeg -hide_banner -loglevel error -f lavfi -i testsrc2=size=1280x720:rate=30 -i voz.wav -shortest -c:v libx264 -pix_fmt yuv420p -c:a aac "prueba con espacio y tilde á.mp4"
+          .venv\Scripts\streamclips.exe auto "prueba con espacio y tilde á.mp4" --sin-ia --cuantos 1
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          $clip = Get-ChildItem -Recurse clips -Filter clip.mp4 | Select-Object -First 1
+          if (-not $clip) { Write-Error "no salió ningún clip"; exit 1 }
+          ffprobe -v error -show_entries stream=width,height -of csv=p=0 $clip.FullName
+      - name: El panel responde
+        shell: powershell
+        run: |
+          $p = Start-Process .venv\Scripts\streamclips.exe -ArgumentList "panel","--sin-navegador" -PassThru -WindowStyle Hidden
+          Start-Sleep 6
+          $r = Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8765/api/asistente
+          Stop-Process -Id $p.Id -Force
+          if ($r.StatusCode -ne 200) { exit 1 }
+          Write-Host ($r.Content.Substring(0, 200))

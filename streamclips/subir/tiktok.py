@@ -117,7 +117,7 @@ def token_vigente():
     f = _token_f()
     if not f.exists():
         raise SystemExit("TikTok no está conectado: `streamclips conectar tiktok`.")
-    tok = json.loads(f.read_text())
+    tok = json.loads(f.read_text(encoding="utf-8"))
     if time.time() < tok.get("vence", 0):
         return tok["access_token"]
     clave, secreto, _ = _claves()

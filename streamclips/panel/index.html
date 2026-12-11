@@ -129,6 +129,7 @@ const VISTAS={
 herramientas(f){const d=f.datos;return `
   <p>Esto es lo que trabaja por debajo. Las obligatorias tienen que estar en ✅; las opcionales solo si vas a usar eso.</p>
   <table class="tabla">${d.lista.map(h=>`<tr><td>${h.ok?"✅":h.obligatoria?"❌":"➖"} <b>${esc(h.nombre)}</b>${h.obligatoria?"":" <small>(opcional)</small>"}</td><td>${esc(h.para)}${h.ok?"":`<br><small>Para instalarla, en una terminal:</small><br>${copiar(h.instalar)}`}</td></tr>`).join("")}</table>
+  ${(d.avisos||[]).map(a=>`<div class="aviso">⚠️ ${esc(a)}</div>`).join("")}
   ${f.listo?"":`<div class="aviso">Si falta algo, lo más fácil es volver a correr el instalador (${d.sistema==="Windows"?"<code>scripts\\instalar.ps1</code>":"<code>scripts/instalar.sh</code>"}) y luego tocar «Volver a revisar». Si instalaste ffmpeg recién, cierra y vuelve a abrir streamclips.</div>`}
   ${donde(f.donde)}${pie('<button data-recargar>Volver a revisar</button>')}`},
 carpeta(f){const d=f.datos;return `

@@ -167,6 +167,50 @@ class Meta(EnCarpeta):
             meta.subir_instagram("v.mp4", "x")
 
 
+def _vivo(pid):
+    if sys.platform == "win32":
+        import subprocess
+        r = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True)
+        return str(pid) in r.stdout
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    try:  # un hijo ya muerto pero sin recoger (zombi) no cuenta como vivo
+        import subprocess
+        estado = subprocess.run(["ps", "-o", "stat=", "-p", str(pid)], capture_output=True, text=True).stdout
+        return bool(estado.strip()) and not estado.strip().startswith("Z")
+    except OSError:
+        return True
+
+
+class Trabajos(EnCarpeta):
+    def test_parar_tambien_para_lo_que_arranco(self):
+        """Si no, ffmpeg seguiría grabando aunque el panel diga que se paró (pasa en Windows y en Mac)."""
+        import subprocess
+        import time
+        from streamclips import trabajos
+        nieto_f = Path("nieto.pid")
+        codigo = ("import subprocess, sys, time, pathlib\n"
+                  "n = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'])\n"
+                  f"pathlib.Path({str(nieto_f.resolve())!r}).write_text(str(n.pid))\n"
+                  "time.sleep(60)\n")
+        p = subprocess.Popen([sys.executable, "-c", codigo], **trabajos.opciones_grupo())
+        for _ in range(100):
+            if nieto_f.exists() and nieto_f.read_text():
+                break
+            time.sleep(0.1)
+        nieto = int(nieto_f.read_text())
+        self.assertTrue(_vivo(nieto))
+        trabajos._VIVOS["prueba"] = p
+        trabajos.parar("prueba")
+        for _ in range(50):
+            if not _vivo(nieto):
+                break
+            time.sleep(0.1)
+        self.assertFalse(_vivo(nieto), "el proceso hijo siguió vivo")
+
+
 class Servidor(EnCarpeta):
     def test_el_panel_responde_y_rechaza_otro_origen(self):
         from http.server import ThreadingHTTPServer

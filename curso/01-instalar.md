@@ -2,6 +2,8 @@
 
 Necesitas **Python 3.11 o más nuevo** y **ffmpeg**. El script de instalación los pone si faltan y deja todo en una carpeta `.venv` dentro del proyecto (no toca el resto de tu computador).
 
+> **Requisitos** (Windows 10 1809+ u 11 de 64 bits, 5 GB, un permiso de administrador para Visual C++, fuera de OneDrive): ver [la guía](GUIA-PASO-A-PASO.md#antes-de-empezar-qué-necesita-tu-computador).
+>
 > **Lo más fácil:** doble clic en `Instalar (Mac).command` o `Instalar (Windows).bat`. Al terminar se abre el panel con el asistente. Detalle en la [guía paso a paso](GUIA-PASO-A-PASO.md). Abajo, lo mismo con la terminal.
 
 ## Mac

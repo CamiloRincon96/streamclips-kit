@@ -69,7 +69,8 @@ def fases():
          "que": "ffmpeg, yt-dlp, Whisper y Pillow hacen el trabajo pesado en tu computador.",
          "donde": "Se instalaron con el instalador, dentro de la carpeta .venv del proyecto.",
          "datos": {"lista": [{"nombre": h[0], "ok": h[1], "obligatoria": h[2], "instalar": h[3], "para": h[4]}
-                             for h in herr], "sistema": SISTEMA}},
+                             for h in herr], "sistema": SISTEMA,
+                  "avisos": herramientas.avisos_sistema()}},
         {"id": "carpeta", "titulo": "2 · Dónde quedan tus clips", "listo": hecho("carpeta"),
          "que": "Cada directo tiene su carpeta con el video, lo que se dijo y sus clips.",
          "donde": str(clips_dir),

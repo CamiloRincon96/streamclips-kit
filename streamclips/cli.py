@@ -71,7 +71,10 @@ def cmd_momentos(a):
     cand = momentos.buscar(c, cfg, largo)
     print(f"{len(cand)} momentos candidatos en {c / 'candidatos.json'}")
     if a.sin_ia:
-        return c, cand
+        # sin IA: los momentos van ordenados por la señal (gritos, risas, ritmo) y sin título; se pueden cortar igual
+        notas = sorted(({**m, "fuerza": None, "suave": False} for m in cand), key=lambda m: -m["senal"])
+        (c / "notas.json").write_text(json.dumps(notas, ensure_ascii=False, indent=1), encoding="utf-8")
+        return c, notas
     notas = ia.calificar(c, cand, cfg, plat)
     for m in notas:
         print(f"  {m['id']} fuerza {m['fuerza']:>5}{'  (suave)' if m['suave'] else ''}  "
